@@ -1,0 +1,19 @@
+product,seller,date,price
+Headphone Z,Seller A,2026-10-01,3500
+Headphone Z,Seller A,2026-10-05,3600
+Headphone Z,Seller A,2026-10-10,3400
+Headphone Z,Seller B,2026-10-01,3300
+Headphone Z,Seller B,2026-10-05,3200
+Headphone Z,Seller B,2026-10-10,3100
+Laptop X,Seller A,2026-10-01,25000
+Laptop X,Seller A,2026-10-05,27000
+Laptop X,Seller A,2026-10-10,24000
+Laptop X,Seller A,2026-10-15,23500
+Laptop X,Seller B,2026-10-05,26500
+Laptop X,Seller B,2026-10-10,25500
+Phone Y,Seller A,2026-10-01,18000
+Phone Y,Seller A,2026-10-05,18500
+Phone Y,Seller A,2026-10-10,16500
+Phone Y,Seller B,2026-10-01,17500
+Phone Y,Seller B,2026-10-05,17000
+Phone Y,Seller B,2026-10-10,16800

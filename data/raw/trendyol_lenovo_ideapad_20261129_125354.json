@@ -1,0 +1,10 @@
+{
+    "data": {
+        "products": [
+            {
+                "id": "123",
+                "name": "Test Laptop"
+            }
+        ]
+    }
+}

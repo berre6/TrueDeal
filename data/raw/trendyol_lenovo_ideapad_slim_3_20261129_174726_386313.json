@@ -1,0 +1,3107 @@
+{
+    "platform": "trendyol",
+    "endpoint": "search",
+    "credits": 1,
+    "durationMs": 1676,
+    "fetchedAt": "2026-11-29T14:47:27.303Z",
+    "data": {
+        "query": "Lenovo IdeaPad Slim 3",
+        "pathModel": null,
+        "merchantId": null,
+        "title": "Lenovo IdeaPad Slim 3",
+        "sort": "SCORE",
+        "page": 1,
+        "pageSize": 1,
+        "total": 4573,
+        "totalText": "4573",
+        "currency": "TL",
+        "filters": [
+            {
+                "key": "WebBrand",
+                "field": "webBrandIds",
+                "values": [
+                    {
+                        "key": "102323",
+                        "name": "LENOVO",
+                        "slug": "lenovo"
+                    }
+                ]
+            }
+        ],
+        "hasNextPage": true,
+        "products": [
+            {
+                "position": 1,
+                "id": 1132995554,
+                "listingId": "4aae336a6805944e115acfbb7b105012",
+                "name": "IdeaPad Slim 3 15ABR8 AMD Ryzen 7 5825U 16GB 512GB SSD Freedos 15.6\" FHD Taşınabilir Bilgisayar",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-15abr8-amd-ryzen-7-5825u-16gb-512gb-ssd-freedos-15-6-fhd-tasinabilir-bilgisayar-p-1132995554?boutiqueId=61&merchantId=1193578",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000505/product/media/images/prod/PIM/20261125/21/12121088-2b61-43e1-990f-08b098a3478b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000506/product/media/images/prod/PIM/20261125/21/002e6879-ebb3-455d-b5d2-36c814e89223/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261125/21/2627dfd2-15d1-4b08-8eda-322adf0b78f1/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000506/product/media/images/prod/PIM/20261125/21/ec4de256-5a43-4c2c-9252-c150ec521e68/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000507/product/media/images/prod/PIM/20261125/21/e0d920ae-2d06-48a6-8da6-73a46abeead0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000506/product/media/images/prod/PIM/20261125/21/65ca7b5d-3a31-4c31-995b-0c9adcc22365/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 35945,
+                    "original": null,
+                    "discounted": 35945
+                },
+                "rating": {
+                    "average": 4.857142857142857,
+                    "count": 35
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 1193578,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "3K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 866579949
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "turuncu_kampanya_urunu",
+                        "displayName": "Çok Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 2,
+                "id": 1159656635,
+                "listingId": "298d1d3924809a68594b9dbaf240050b",
+                "name": "Ideapad Slim 3 Ryzen 5 40 8GB 512GB SSD 15.6\" FHD FreeDOS 82XQ01D2TX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-ryzen-5-40-8gb-512gb-ssd-15-6-fhd-freedos-82xq01d2tx-p-1159656635?boutiqueId=689770&merchantId=968",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000413/product/media/images/prod/PIM/20260707/10/d3b4ea3e-9815-4d41-9c6b-f3e16557a975/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000414/product/media/images/prod/PIM/20260707/10/e4dfc117-9158-4ff2-bc48-fde53b629509/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000413/product/media/images/prod/PIM/20260707/10/dc638e82-0700-4f4b-b5c5-e7ec9a1f5c94/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000413/product/media/images/prod/PIM/20260707/10/944d0918-5fe0-4c08-a142-70b3c2499aea/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000412/product/media/images/prod/PIM/20260707/10/626c791f-68a8-4766-ac91-a681d9df12c3/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000412/product/media/images/prod/PIM/20260707/10/700a246f-c358-485a-9e14-8979b521ecb4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000414/product/media/images/prod/PIM/20260707/10/3f152411-a85f-413d-b892-c24767b192f2/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000413/product/media/images/prod/PIM/20260707/10/43fc2422-1561-4e04-8d55-764bbac22161/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000413/product/media/images/prod/PIM/20260707/10/eef56dfd-d8f3-4c5b-88da-6aa6c6b994ea/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000414/product/media/images/prod/PIM/20260707/10/9dd1f4fd-4fb6-484f-b3cd-7b267d3fea04/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000414/product/media/images/prod/PIM/20260707/10/35d0aa67-00e9-4c79-a9a1-4c112ec34436/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 24407.33,
+                    "original": null,
+                    "discounted": 24407.33
+                },
+                "rating": {
+                    "average": 3.357142857142857,
+                    "count": 14
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 968,
+                    "isOfficial": true
+                },
+                "socialProof": {
+                    "favoriteCount": "6K"
+                },
+                "delivery": {
+                    "freeCargo": false,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 889470671
+                },
+                "promotions": [
+                    {
+                        "id": 31777800,
+                        "name": "Plus'a özel Sepette %5 İndirim",
+                        "shortName": "Plus'a Özel Fiyat"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    },
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 3,
+                "id": 1202831345,
+                "listingId": "083e75405f6f522a21fb29bbb6993079",
+                "name": "Ideapad Slim 3 83RR00JCTR Intel Core 5-315 16GB 512GB SSD 15.3\" IPS Freedos Taşınabilir Bilgisayar",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-83rr00jctr-intel-core-5-315-16gb-512gb-ssd-15-3-ips-freedos-tasinabilir-bilgisayar-p-1202831345?boutiqueId=61&merchantId=106198",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1963/prod/QC_ENRICHMENT/20260925/12/75b9a88a-4c39-3d72-9944-b97a1c2f36d1/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_PREP/20260922/16/f0a0d9c0-9e83-3446-bd21-60dabd5eadb7/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_PREP/20260922/16/d9ea0e2a-e520-39f8-8676-c865d7277266/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260922/16/2dd97277-b313-349c-a3e4-35625af75f23/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1959/prod/QC_PREP/20260922/16/ee32f7ef-888a-30b9-beb2-9fbc11e2a901/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1959/prod/QC_PREP/20260922/16/d1005b69-8ca1-3232-b39d-de9e9754fea2/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260922/16/ab0d039b-a770-36ef-837f-00b05d5cd505/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 37499,
+                    "original": null,
+                    "discounted": 33999
+                },
+                "rating": {
+                    "average": null,
+                    "count": null
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106198,
+                    "isOfficial": false
+                },
+                "socialProof": {},
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 925077432
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "kirmizi_kampanya_urunu",
+                        "displayName": "Süper Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core 5"
+                    }
+                ]
+            },
+            {
+                "position": 4,
+                "id": 924632506,
+                "listingId": "b5c188f8d6cc496967281856bbc302fe",
+                "name": "IdeaPad Slim 3 83K2001RTR i5-13420H 8G 512G SSD 16' FHD+ 1920x1200 FreeDos Cosmic Blue",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-83k2001rtr-i5-13420h-8g-512g-ssd-16-fhd-1920x1200-freedos-cosmic-blue-p-924632506?boutiqueId=61&merchantId=105013",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2025/prod/QC_ENRICHMENT/20261117/17/2cb3c200-6a49-380a-aeb7-7f1187327a88/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2025/prod/QC_ENRICHMENT/20261117/17/ed8b376e-84ad-3a02-8433-92b40ad80618/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2025/prod/QC_ENRICHMENT/20261117/17/d2f3eb14-9b18-3dd2-b4e5-ab29124a7d38/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2023/prod/QC_ENRICHMENT/20261117/17/07968a57-e5cd-34f8-a4d8-da434fcbc90b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2024/prod/QC_ENRICHMENT/20261117/17/aca788a2-72e8-38a0-b531-bbc4e39cfb15/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2025/prod/QC_ENRICHMENT/20261117/17/7904cae1-26b3-3654-94a9-0898fbd6627f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2024/prod/QC_ENRICHMENT/20261117/17/80cd01e9-b5af-3d0e-af1d-89947770b621/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 31999,
+                    "original": null,
+                    "discounted": 28499
+                },
+                "rating": {
+                    "average": 4.333333333333333,
+                    "count": 18
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 105013,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 698260083
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "kirmizi_kampanya_urunu",
+                        "displayName": "Süper Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 5,
+                "id": 970215737,
+                "listingId": "2d2e747c280bf3052e1e61b4f9c1a32b",
+                "name": "IdeaPad Slim 3 16IRH10 Intel Core i5-13420H 16GB 512GB SSD 16\" WUXGA IPS Freedos Laptop 83K20073TR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16irh10-intel-core-i5-13420h-16gb-512gb-ssd-16-wuxga-ips-freedos-laptop-83k20073tr-p-970215737?boutiqueId=61&merchantId=104683",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1768/prod/QC_ENRICHMENT/20251009/16/4177f4b6-aa48-342e-8e4e-a918acb3a14c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1767/prod/QC_ENRICHMENT/20251009/16/6988826f-9b47-3078-94fc-e448d365c59a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1769/prod/QC_ENRICHMENT/20251009/16/911ed6a2-a56a-3d8d-868f-c9106f08edba/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1768/prod/QC_ENRICHMENT/20251009/16/622b6ce0-d738-3194-b49a-b4be14e6b32e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1767/prod/QC_ENRICHMENT/20251009/16/a7055e52-793b-38a1-b537-7add9cec49b9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1767/prod/QC_ENRICHMENT/20251009/16/f60c30d6-2955-31f8-be4f-7b291f72a9ba/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 39999,
+                    "original": null,
+                    "discounted": 36499
+                },
+                "rating": {
+                    "average": 4.670731707317073,
+                    "count": 82
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 104683,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 737222534
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    },
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 6,
+                "id": 1159656634,
+                "listingId": "760e5d27c26fe4b1e913a0817ab0d4ab",
+                "name": "Ideapad Slim 3 Ryzen 7 170 8GB 512GB SSD 15.3\" WUXGA FreeDOS 83K700PTTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-ryzen-7-170-8gb-512gb-ssd-15-3-wuxga-freedos-83k700pttr-p-1159656634?boutiqueId=61&merchantId=106934",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1983/prod/QC_ENRICHMENT/20261019/16/7995c563-ebfc-3e95-88df-2cd42041ee52/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260921/13/f249a823-04f5-3dcb-a40e-24840cd8fc38/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_PREP/20260921/13/609ebc38-6c6f-3be6-a63a-cffef529cdf9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1961/prod/QC_PREP/20260921/13/494ed5b6-0725-3d89-ad22-1a06cface9f8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260921/13/eff61955-d5bd-36f0-9131-d0bfd5f42d73/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1959/prod/QC_PREP/20260921/13/def91fd2-bb85-3ec6-8669-245fe4a49ce1/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260921/13/c9c98fa4-1e1a-3559-bf1c-02d504a53de9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1960/prod/QC_PREP/20260921/13/238df5d6-3681-38fc-8472-7a4e44ead782/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 28499,
+                    "original": null,
+                    "discounted": 27999
+                },
+                "rating": {
+                    "average": 3.923076923076923,
+                    "count": 13
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106934,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 889470670
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 7,
+                "id": 1204673873,
+                "listingId": "cfec4b7d7e5680662f1710541a849ff5",
+                "name": "IdeaPad Slim 3 Intel Core 5 320 16GB 512GB SSD 15.3\" WUXGA FreeDOS 83RR00HUTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-intel-core-5-320-16gb-512gb-ssd-15-3-wuxga-freedos-83rr00hutr-p-1204673873?boutiqueId=689770&merchantId=968",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/76fd279a-74e6-403c-bbb3-0ca2b80c433d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000459/product/media/images/prod/PIM/20261014/20/6edc0dae-2a6a-435f-a89d-4e361a09a3b8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/223828e0-e684-481d-b0f2-364717dcd75b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/19cacb12-7e4e-4e8b-ab0e-c98c89b0e1a8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000459/product/media/images/prod/PIM/20261014/20/d59f46e1-c671-4526-aece-5342dd9c1bd5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/af3fb1e7-6b91-4b0b-89ef-206f91c54095/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/3faf8cd9-3fb0-4b7b-9893-dcd2ef8b334b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/c8a86630-e197-4122-9f15-cd2e5fae081a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/8a7c77c6-33f9-4ccb-9ae2-1a710db7f7f7/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/6019a66a-8446-474b-9a35-a15598709e62/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000459/product/media/images/prod/PIM/20261014/20/9d4b7bd6-1733-4b4d-94a6-784564e806d9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/63e05514-d835-4131-b2d0-4aa84ecbe011/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000459/product/media/images/prod/PIM/20261014/20/8b86a785-ef96-497a-a3fb-b1ada83b75bc/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 38849,
+                    "original": null,
+                    "discounted": 38849
+                },
+                "rating": {
+                    "average": null,
+                    "count": null
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": true,
+                "advert": {
+                    "id": "6575273e-58bc-4d99-b7fd-8eab2335e402",
+                    "slot": 1,
+                    "cpc": 11.873384597976,
+                    "effectiveCpc": 11.873384597976,
+                    "minCpc": 4.368
+                },
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 968,
+                    "isOfficial": true
+                },
+                "socialProof": {
+                    "favoriteCount": "349"
+                },
+                "delivery": {
+                    "freeCargo": false,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 926776226
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "kirmizi_kampanya_urunu",
+                        "displayName": "Süper Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    },
+                    {
+                        "tag": "sponsored",
+                        "displayName": "sponsored",
+                        "type": null
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core 5"
+                    }
+                ]
+            },
+            {
+                "position": 8,
+                "id": 1165143854,
+                "listingId": "d44cdf9cae32453a609b8f925b6757f3",
+                "name": "Ideapad Slim 3 16ARP10 Amd Ryzen 7 170 16GB (DDR5-4800) 1TB SSD 16\" WUXGA (1920x1200) IPS 60Hz Freedos 83K80084TR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16arp10-amd-ryzen-7-170-16gb-ddr5-4800-1tb-ssd-16-wuxga-1920x1200-ips-60hz-freedos-83k80084tr-p-1165143854?boutiqueId=61&merchantId=106934",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1987/prod/QC_ENRICHMENT/20261023/17/fef0ad1b-eb05-3f9a-91ad-7a2a2b5bc970/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1897/prod/QC_PREP/20260702/15/fc2a0f0d-ee9b-348b-a586-701af5c61d7e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1895/prod/QC_PREP/20260702/15/e9a2ad64-f6f6-3b01-90b0-16e82436b509/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1955/prod/QC_ENRICHMENT/20260910/15/4abba6c1-4804-3202-aea2-d02d3b78470d/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 42999,
+                    "original": null,
+                    "discounted": 40999
+                },
+                "rating": {
+                    "average": 4.833333333333333,
+                    "count": 6
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106934,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "435"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 894109414
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 9,
+                "id": 1172634761,
+                "listingId": "96f590963a01f9d7cd48098ca5be808c",
+                "name": "IdeaPad Slim 3 Ryzen 5 40 16GB 512GB FDOS 15.6\" FHD 82XQ01D3TX Notebook",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-ryzen-5-40-16gb-512gb-fdos-15-6-fhd-82xq01d3tx-notebook-p-1172634761?boutiqueId=61&merchantId=1080831",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1911/prod/QC_PREP/20260717/11/d098695a-4c94-397c-bfd9-a02ca301bc7e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1935/prod/QC_PREP/20260717/11/55adbf3a-0abd-3637-ade9-96410977f7f1/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1931/prod/QC_PREP/20260717/11/dd6032f5-bf47-33bf-8f21-42415f3ca950/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1913/prod/QC_PREP/20260717/11/179bc300-ddde-35c5-a228-30469262c0c4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260717/11/513180f3-5d52-303f-8811-be36f4e9f370/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 30490,
+                    "original": null,
+                    "discounted": 29990
+                },
+                "rating": {
+                    "average": 4,
+                    "count": 5
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 1080831,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "1K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 900638661
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "kirmizi_kampanya_urunu",
+                        "displayName": "Süper Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 10,
+                "id": 929838698,
+                "listingId": "daebabb892380c9a965c450879835529",
+                "name": "Ideapad Slim 3 Intel Core i5-13420H 8GB 512SSD 15.3\" WUXGA FreeDOS Dizüstü Bilgisayar 83K1004ETR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-intel-core-i5-13420h-8gb-512ssd-15-3-wuxga-freedos-dizustu-bilgisayar-83k1004etr-p-929838698?boutiqueId=61&merchantId=616776",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1670/prod/QC/20250425/11/273c38f7-0ee2-3595-9e3e-68e49b78c074/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1669/prod/QC/20250425/11/e4324758-d575-3437-8b85-d3bcff240989/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1670/prod/QC/20250425/11/084a4224-5e1a-3e83-a4cd-574252c90bb4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1669/prod/QC/20250425/11/dc7e1d1b-fb3d-3493-9f68-14998918af31/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 29999,
+                    "original": 30999,
+                    "discounted": 29999
+                },
+                "rating": {
+                    "average": 4.523076923076923,
+                    "count": 130
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 616776,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "7K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 703251128
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 11,
+                "id": 1204673802,
+                "listingId": "67b4498e035b91e936cecef6260d826d",
+                "name": "IdeaPad Slim 3 Intel Core i5-13420H 16 GB 512 GB SSD 15,3 inç WUXGA FreeDOS 83K101LETR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-intel-core-i5-13420h-16-gb-512-gb-ssd-15-3-inc-wuxga-freedos-83k101letr-p-1204673802?boutiqueId=689770&merchantId=968",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/705eae00-14a0-4d42-bd1a-718f4ffdf47c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/09806aeb-99c8-4262-afdb-8495469e422e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/9cb52185-7e07-4776-80d8-64b9a91dd1fc/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/3db51772-f4f1-444f-a0e0-0282e46e9c2f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000458/product/media/images/prod/PIM/20261014/20/debbf43a-62cd-48c8-81fe-96c06c21dc4e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000457/product/media/images/prod/PIM/20261014/20/4d00b78c-9613-4c89-95c3-1c4bbd2cb024/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 36600,
+                    "original": 37999,
+                    "discounted": 36600
+                },
+                "rating": {
+                    "average": null,
+                    "count": null
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": true,
+                "advert": {
+                    "id": "6575273e-58bc-4d99-b7fd-8eab2335e402",
+                    "slot": 2,
+                    "cpc": 7.41366738196,
+                    "effectiveCpc": 7.41366738196,
+                    "minCpc": 3.465
+                },
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 968,
+                    "isOfficial": true
+                },
+                "socialProof": {
+                    "favoriteCount": "608"
+                },
+                "delivery": {
+                    "freeCargo": false,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 926776155
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "kirmizi_kampanya_urunu",
+                        "displayName": "Süper Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    },
+                    {
+                        "tag": "sponsored",
+                        "displayName": "sponsored",
+                        "type": null
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 12,
+                "id": 1123535609,
+                "listingId": "de4fb8119fda387047ac0f94cfbb5c49",
+                "name": "IdeaPad Slim 3 82XQ00RWTX Ryzen 5 7520U 8GB 512SSD 15.6\" FullHD FreeDOS Dizüstü Bilgisayar",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-82xq00rwtx-ryzen-5-7520u-8gb-512ssd-15-6-fullhd-freedos-dizustu-bilgisayar-p-1123535609?boutiqueId=61&merchantId=616776",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1901/prod/QC_PREP/20260629/13/b23680a4-4631-3321-b8b9-2b0c5d4419b6/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1907/prod/QC_PREP/20260629/13/4b496b12-9154-365c-b7ed-a606965eccd9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1908/prod/QC_PREP/20260629/13/8a239924-c11d-3472-9282-b5619185a24e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1914/prod/QC_PREP/20260629/13/ea275ede-f0d9-348c-9cac-dff4bb14f2e0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_PREP/20260629/13/5aec3096-1cb9-3c96-b831-2384bb6bc508/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1900/prod/QC_PREP/20260629/13/c1fe18c9-6efd-3cbb-90db-99ac4ac7562f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1904/prod/QC_PREP/20260629/13/f2f9b576-beca-34d9-907f-33d21dc028ac/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 25999,
+                    "original": null,
+                    "discounted": 25499
+                },
+                "rating": {
+                    "average": 4.461538461538462,
+                    "count": 52
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 616776,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "10K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 858190953
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_30",
+                        "displayName": "Son 30 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 13,
+                "id": 989563361,
+                "listingId": "100d497c1f8a3649d9037ea329c7f948",
+                "name": "Ideapad Slim 3 16IRH10 Intel Core I5 13420H 16GB (DDR5-4800) 1TB SSD Freedos 16\" WUXGA (1920x1200) IPS 60 Hz 83K20077TR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16irh10-intel-core-i5-13420h-16gb-ddr5-4800-1tb-ssd-freedos-16-wuxga-1920x1200-ips-60-hz-83k20077tr-p-989563361?boutiqueId=61&merchantId=106934",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1761/prod/QC_PREP/20250919/16/a06956d9-51ff-3b9c-acc4-9ed2da44f144/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1762/prod/QC_PREP/20250919/16/68d69c34-4442-3e85-9858-1b3851df37a5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1761/prod/QC_PREP/20250919/16/59503d0a-b235-39f0-826c-6ec357291812/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1761/prod/QC_PREP/20250919/16/c8878b61-5146-3bf1-a85b-3711b992fb04/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1761/prod/QC_PREP/20250919/16/248f81ca-16b9-3fa7-8d94-ed5efdddcd34/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1000453/product/media/images/prod/PIM/20261008/10/baa2570a-f5bb-4125-be99-5afdb5c54111/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 40499,
+                    "original": null,
+                    "discounted": 39999
+                },
+                "rating": {
+                    "average": 4.654545454545454,
+                    "count": 55
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106934,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 754107774
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 14,
+                "id": 899924233,
+                "listingId": "eafd324eeb850d9205924efa9461c2c6",
+                "name": "IdeaPad Slim 3 16IRH10 Intel Core i5-13420H 16GB 512GB SSD 16\" WUXGA (1920x1200) IPS Fdos 83K20073TR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16irh10-intel-core-i5-13420h-16gb-512gb-ssd-16-wuxga-1920x1200-ips-fdos-83k20073tr-p-899924233?boutiqueId=61&merchantId=104683",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1659/prod/QC/20250409/14/18b77a01-5c10-32a5-bb9d-a4887e72b9ab/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1660/prod/QC/20250409/14/b3495365-5e17-357a-90d0-645f4080f4f5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1661/prod/QC/20250409/14/ef1c263f-b75d-3078-b372-d412228e4771/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1659/prod/QC/20250409/14/af7a9776-6707-38ab-861e-49f6ee4408c6/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1661/prod/QC/20250409/14/7cad4519-3976-3d0b-99ec-8cbf35d6cadb/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1659/prod/QC/20250409/14/5c81cf23-46d1-337c-9d66-73f2a9302434/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 39999,
+                    "original": null,
+                    "discounted": 36499
+                },
+                "rating": {
+                    "average": 4.553846153846154,
+                    "count": 65
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 104683,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 688490250
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 15,
+                "id": 1186688510,
+                "listingId": "8798724704b552d6545a22fcd87130c8",
+                "name": "IdeaPad Slim 3/AMD Ryzen 5 40/8 GB RAM/512 GB SSD/15.6\" FHD/W11/Laptop 82XQ0112TX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-amd-ryzen-5-40-8-gb-ram-512-gb-ssd-15-6-fhd-w11-laptop-82xq0112tx-p-1186688510?boutiqueId=61&merchantId=322524",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1909/prod/QC_PREP/20260817/13/685443c8-f85b-384c-b8c6-2728ffde546f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1930/prod/QC_PREP/20260817/13/6c24ef94-9a3b-3207-8de2-a02d7951d9f3/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1895/prod/QC_PREP/20260817/13/a529c764-982f-38cc-8042-227718fe3a20/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1904/prod/QC_PREP/20260817/13/c7fcf4f9-5311-3bd6-803f-8e0db0ebe60f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1911/prod/QC_PREP/20260817/13/a287ed03-6833-3e7b-98bf-1d334b0d6019/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1909/prod/QC_PREP/20260817/13/4436cc1a-163f-37f9-8511-64e4f9342979/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1912/prod/QC_PREP/20260817/13/6827ac74-ce08-38e0-8556-f2ab9567c2d8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1926/prod/QC_PREP/20260817/13/5269b068-ae6d-33a5-937e-d77f54817856/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 25120,
+                    "original": 26634,
+                    "discounted": 25120
+                },
+                "rating": {
+                    "average": 4.666666666666667,
+                    "count": 3
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 322524,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "300"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 911966307
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    },
+                    {
+                        "tag": "turuncu_kampanya_urunu",
+                        "displayName": "Çok Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 16,
+                "id": 922281896,
+                "listingId": "e2d04a1c8ede976bf3c835a656e2343e",
+                "name": "Ideapad Slim 3 16IRH10 Intel Core I7 13620H 16GB ( DDR5-4800 ) 1TB SSD Freedos 16\" WUXGA (1920x1200) IPS 60 Hz 83K2001VTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16irh10-intel-core-i7-13620h-16gb-ddr5-4800-1tb-ssd-freedos-16-wuxga-1920x1200-ips-60-hz-83k2001vtr-p-922281896?boutiqueId=61&merchantId=106934",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1658/product/media/images/prod/PIM/20250404/13/85d2ce3e-90c1-4f87-ad6a-8d02cb2d8c52/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1652/prod/QC/20250321/10/5c006532-b6d6-30cf-88da-7861d5f194d2/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1650/prod/QC/20250321/10/0acd77bd-84b8-3ef1-846f-bcd5202c9534/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1652/prod/QC/20250321/10/0974de33-4b78-3a6c-aeac-8e5b600d0e1c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1650/prod/QC/20250321/10/19ee0484-afc5-31d5-9d2c-b17e2ffbd213/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1650/prod/QC/20250321/10/21fa86dd-4db3-3a54-a462-27db29cc606f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1651/prod/QC/20250321/10/8e2176b6-2706-3990-8ce5-b659d43d7fa6/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 46999,
+                    "original": null,
+                    "discounted": 46499
+                },
+                "rating": {
+                    "average": 4.590909090909091,
+                    "count": 44
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106934,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 696355628
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i7"
+                    }
+                ]
+            },
+            {
+                "position": 17,
+                "id": 1157158841,
+                "listingId": "8f54db11a40b7022f61473a4696ddb8a",
+                "name": "IDEAPAD Slim 3 14AMN8 RYZEN 5 40 16 GB 512 GB Ssd Freedos 14 İnç IPS 82XN00DCTX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-14amn8-ryzen-5-40-16-gb-512-gb-ssd-freedos-14-inc-ips-82xn00dctx-p-1157158841?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1917/prod/QC_ENRICHMENT/20260817/12/490e978c-8341-3755-af22-c1907f4713ba/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1897/prod/QC_PREP/20260616/17/53be959d-c1f3-3494-a2c3-338db97b3b43/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1932/prod/QC_PREP/20260616/17/e6edce95-8f29-3e10-8126-3179b18ebe9d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1893/prod/QC_PREP/20260616/17/cbb7a3c5-86fb-3f53-ae91-4434148c78f8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1912/prod/QC_PREP/20260616/17/0ba1cb5e-0f53-36b3-8b7a-a4cd8129d692/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_PREP/20260616/17/ae328895-36aa-3a56-9507-923856ef5482/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 37999,
+                    "original": null,
+                    "discounted": 34499
+                },
+                "rating": {
+                    "average": 4.6,
+                    "count": 10
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "1K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 887266126
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 18,
+                "id": 950608738,
+                "listingId": "22068950ed73deea084cf3d8b003c3fb",
+                "name": "IdeaPad Slim 3/ AMD Ryzen 5 7520U/ 8GB Ram/ 512GB SSD/ 15.6\" FHD/ W11/ Laptop 82XQ00JKTX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-amd-ryzen-5-7520u-8gb-ram-512gb-ssd-15-6-fhd-w11-laptop-82xq00jktx-p-950608738?boutiqueId=61&merchantId=322524",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1773/prod/QC_ENRICHMENT/20251016/13/49854da4-36ed-37b9-8a9b-91b77c2de22d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1775/prod/QC_ENRICHMENT/20251016/13/87c3a8d0-490e-3211-a81b-18ab2d5eda42/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1774/prod/QC_ENRICHMENT/20251016/13/467ad381-77eb-3057-a2e6-e36cf24fd527/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1774/prod/QC_ENRICHMENT/20251016/13/e573024b-7594-38c2-bfb0-b4bb8b33d982/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1775/prod/QC_ENRICHMENT/20251016/13/b085cad9-27b5-3c98-89e3-c50be5ed9c51/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1774/prod/QC_ENRICHMENT/20251016/13/cb4cdd89-7294-3953-bef2-915ae355a97c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1774/prod/QC_ENRICHMENT/20251016/13/505d015b-c0d7-3037-bc9c-21e6829086e5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1773/prod/QC_ENRICHMENT/20251016/13/a30a77fe-7990-30ae-b78c-401815847371/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 24873,
+                    "original": null,
+                    "discounted": 24873
+                },
+                "rating": {
+                    "average": 4.185185185185185,
+                    "count": 27
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 322524,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 720845311
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 19,
+                "id": 1157091690,
+                "listingId": "857dfbb947c6c724c422297818a4959d",
+                "name": "IDEAPAD Slim 3 14IRH10 i7 13620H 16 GB 512 GB Ssd Freedos 14 İnç OLED WUXGA 83K000ASTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-14irh10-i7-13620h-16-gb-512-gb-ssd-freedos-14-inc-oled-wuxga-83k000astr-p-1157091690?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1920/prod/QC_ENRICHMENT/20260817/12/a14202df-f4c0-3c50-b29f-320ab7ab4c32/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1901/prod/QC_PREP/20260616/16/0f690453-2aa1-349c-8449-830a111c37d0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1926/prod/QC_PREP/20260616/16/03ff3552-2532-32c8-ab06-3b8fae2b8335/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1922/prod/QC_PREP/20260616/16/635afc61-515a-31cb-b924-8e6cdfc798e5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1943/prod/QC_PREP/20260616/16/b87e456b-1543-38e3-bf49-1bd935884d68/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1898/prod/QC_PREP/20260616/16/911104e0-bf7d-36fe-a3b8-4d675aaf902c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_PREP/20260616/16/2b01adb4-b126-3840-9c77-79abfd874a36/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 49999,
+                    "original": null,
+                    "discounted": 46499
+                },
+                "rating": {
+                    "average": 4.857142857142857,
+                    "count": 7
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "426"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 887207962
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i7"
+                    }
+                ]
+            },
+            {
+                "position": 20,
+                "id": 1038461634,
+                "listingId": "1bef9c2ae902322252c8a94c0a04c2e7",
+                "name": "Ideapad Slim 3 Intel Core i3 1315U 8GB (LPDDR5-4800) 512GB SSD 15.6\" FHD (1920x1080) TN W11 Home 82X700G1TX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-intel-core-i3-1315u-8gb-lpddr5-4800-512gb-ssd-15-6-fhd-1920x1080-tn-w11-home-82x700g1tx-p-1038461634?boutiqueId=61&merchantId=580002",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1990/prod/QC_ENRICHMENT/20261026/12/47b86dbd-148f-3a8f-a0da-64ffc9d492fc/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1781/prod/QC_PREP/20251023/22/d1e720f9-5e92-3ca5-91be-358d3bd9a5a3/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1779/prod/QC_PREP/20251023/22/e6adf7c5-22a1-3ef8-8bfd-70f1afa0ee0b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1781/prod/QC_PREP/20251023/22/a3cdf7fc-63d6-32fd-a1bb-def4893d4d6d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1781/prod/QC_PREP/20251023/22/498cba8b-ef79-35a5-9602-d41227be798c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1779/prod/QC_PREP/20251023/22/08975c67-cbdc-3867-8451-89deb6edbe63/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1955/prod/QC_ENRICHMENT/20260910/15/8d2fe207-28d4-3b45-8976-42b467ac8613/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 27749,
+                    "original": null,
+                    "discounted": 27249
+                },
+                "rating": {
+                    "average": 4.738636363636363,
+                    "count": 88
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 580002,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "9K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 782962047
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i3"
+                    }
+                ]
+            },
+            {
+                "position": 21,
+                "id": 1111432449,
+                "listingId": "1f36520a68bddf759d6f2ad08cb5209d",
+                "name": "IdeaPad Slim 3 AMD Ryzen 7 170 Cpu 16 GB 1 TB AMD Radeon 680 M Freedos 14 Inç IPS 83K6006JTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-amd-ryzen-7-170-cpu-16-gb-1-tb-amd-radeon-680-m-freedos-14-inc-ips-83k6006jtr-p-1111432449?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1913/prod/QC_ENRICHMENT/20260817/13/394d6a86-5742-37b8-885b-c3ca744ab0a5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1831/prod/QC_PREP/20260227/23/8440ebf2-657d-3f84-8e4a-c0989c16db35/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_PREP/20260227/23/055a477e-2c33-33fd-8d55-200f3be95bb5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1831/prod/QC_PREP/20260227/23/fdf62555-f040-39f7-b31c-4f44503422bf/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_PREP/20260227/23/08c36f3a-e72a-3f06-ba08-fd1ee423925e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1830/prod/QC_PREP/20260227/23/1576ce98-6473-31af-b439-2ad7ba572831/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1830/prod/QC_PREP/20260227/23/d14dd442-e133-3c4a-ba7a-f6cd09b025d6/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 45999,
+                    "original": null,
+                    "discounted": 42499
+                },
+                "rating": {
+                    "average": 4.634920634920635,
+                    "count": 63
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 847991466
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 22,
+                "id": 838221473,
+                "listingId": "6e1f416957d2a881369fd14f2bcac1f4",
+                "name": "AMD Ryzen 5 16GB 512GB M.2 SSD WINDOWS 11 Notebook",
+                "url": "https://www.trendyol.com/lenovo/amd-ryzen-5-16gb-512gb-m-2-ssd-windows-11-notebook-p-838221473?boutiqueId=61&merchantId=153128",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1762/prod/QC_ENRICHMENT/20250919/13/8e12af83-9b43-368d-8ab4-3e950e978619/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1763/prod/QC_ENRICHMENT/20250919/13/3e091e5f-2357-3f9a-bcf2-49a87004bf8e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1762/prod/QC_ENRICHMENT/20250919/13/45c1fd6e-c7e2-3699-8bbd-1c5b4ad80d46/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1762/prod/QC_ENRICHMENT/20250919/13/1e990eb6-2624-3cd6-9531-c37ce8d88512/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1763/prod/QC_ENRICHMENT/20250919/13/8afd2d72-6a04-3713-bb84-52e813423ccd/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1762/prod/QC_ENRICHMENT/20250919/13/b4d6d7b3-6ff4-3320-9e08-93c9b0d70816/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1763/prod/QC_ENRICHMENT/20250919/13/7e0bae4e-eb8d-3622-a51d-ace509ce0090/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 33498.95,
+                    "original": 35298.95,
+                    "discounted": 33498.95
+                },
+                "rating": {
+                    "average": 4.417021276595745,
+                    "count": 235
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 153128,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "13K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": false,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 639480383
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "AMD",
+                        "displayName": "AMD",
+                        "type": null
+                    },
+                    {
+                        "tag": "sari_kampanya_urunu",
+                        "displayName": "Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_30",
+                        "displayName": "Son 30 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "super_card",
+                        "displayName": "Süper Fırsat Ürünü",
+                        "type": "SuperCardBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 23,
+                "id": 1160856603,
+                "listingId": "ed759d1d14650ea02db7649ed9d4dc04",
+                "name": "IdeaPad Slim 3 16ARP10 83K800DKTR AMD Ryzen 7-170 8GB 512GB SSD 16\" IPS Freedos",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16arp10-83k800dktr-amd-ryzen-7-170-8gb-512gb-ssd-16-ips-freedos-p-1160856603?boutiqueId=61&merchantId=106198",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1917/prod/QC_PREP/20260625/15/beb5278f-b629-3c2b-91d1-905d7f7a127a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260625/15/d481b288-de24-35db-8703-987b93417f87/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1896/prod/QC_PREP/20260625/15/8eb410ff-5aa9-3543-aea3-f6f53efa285f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1908/prod/QC_PREP/20260625/15/9fc69100-97a8-3623-8535-1d0b040cb44f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1911/prod/QC_PREP/20260625/15/3ead0fff-73d2-33e9-a324-47cae4469111/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1906/prod/QC_PREP/20260625/15/0b922e09-825a-3bb3-a111-e83623823b56/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1891/prod/QC_PREP/20260625/15/11752514-eb40-339b-92c7-7b9d53813afb/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1913/prod/QC_PREP/20260625/15/a6b55368-89f1-3625-8745-2ef899369c34/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 33999,
+                    "original": null,
+                    "discounted": 30499
+                },
+                "rating": {
+                    "average": 4,
+                    "count": 5
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106198,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "900"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 890529337
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 24,
+                "id": 817478034,
+                "listingId": "20362a1afd09588baebd5f6e68adcd6d",
+                "name": "Ideapad Amd Ryzen 5 7520U 16gb 512gb Ssd 15.6\" W11 Taşınabilir Bilgisayar",
+                "url": "https://www.trendyol.com/lenovo/ideapad-amd-ryzen-5-7520u-16gb-512gb-ssd-15-6-w11-tasinabilir-bilgisayar-p-817478034?boutiqueId=61&merchantId=153128",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1224/product/media/images/prod/SPM/PIM/20240326/01/ff307af7-856e-33be-bd10-67d8d51b2195/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1228/product/media/images/prod/SPM/PIM/20240326/01/8d8d6415-5810-3ec7-8ae7-5c4bfd7a2bc6/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1225/product/media/images/prod/SPM/PIM/20240326/01/aa7de6d4-6e0d-3b8c-ad9d-02c0ef5d23a9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1229/product/media/images/prod/SPM/PIM/20240326/01/f972c612-2ef7-32dc-be0b-f5e99c83e109/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1226/product/media/images/prod/SPM/PIM/20240326/01/62efe353-020f-3bba-b421-18447a3b625f/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1229/product/media/images/prod/SPM/PIM/20240326/01/4088366e-d037-3d32-9a5c-8dcf3a0d669a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1227/product/media/images/prod/SPM/PIM/20240326/01/eaf061e1-92f0-3e50-8ebd-22f37347d80a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1226/product/media/images/prod/SPM/PIM/20240326/01/d78193e7-7933-396c-af92-c70570733450/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 33793.95,
+                    "original": null,
+                    "discounted": 33793.95
+                },
+                "rating": {
+                    "average": 4.476027397260274,
+                    "count": 292
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": {
+                    "type": "MOST_RATED",
+                    "rank": 8
+                },
+                "seller": {
+                    "merchantId": 153128,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "14K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": false,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 624615308
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "AMD",
+                        "displayName": "AMD",
+                        "type": null
+                    },
+                    {
+                        "tag": "turuncu_kampanya_urunu",
+                        "displayName": "Çok Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 25,
+                "id": 1144640118,
+                "listingId": "a99b25cb55e25efe2e0554a2351a9c95",
+                "name": "IDEAPAD Slim 3 14IRH10 Intel Core i5 13420H 16 GB 512 GB Ssd Freedos 14 İnç OLED 83K000ARTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-14irh10-intel-core-i5-13420h-16-gb-512-gb-ssd-freedos-14-inc-oled-83k000artr-p-1144640118?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1928/prod/QC_ENRICHMENT/20260817/13/df1b3233-d3c8-3a5e-92ef-115cf2741674/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1930/prod/QC_PREP/20260513/13/e7fa05a7-8fcf-3f4a-bf69-fd78dfc21bfa/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1924/prod/QC_PREP/20260513/13/255c0bd5-c14d-3fc6-82a9-f1ec5f048c50/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1891/prod/QC_PREP/20260513/13/698cca3e-cf4e-32ca-9bae-2b77365cf12b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1891/prod/QC_PREP/20260513/13/3a55b939-21c5-3db6-a547-b1fb0165d968/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1922/prod/QC_PREP/20260513/13/b3269003-0145-31dc-b67f-9610265f5ade/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1897/prod/QC_PREP/20260513/13/c2d0b4d8-03e6-31f4-8976-e24a3acd0f66/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 43999,
+                    "original": null,
+                    "discounted": 40499
+                },
+                "rating": {
+                    "average": 4.857142857142857,
+                    "count": 7
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "455"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 876417885
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 26,
+                "id": 1163621980,
+                "listingId": "c5ab5559e5bb7b67fd797703de990c69",
+                "name": "IdeaPad Slim 3 15AMN8 82XQ012ETX R5-7520U 16GB 1TB SSD 15.6 FHD FreeDos",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-15amn8-82xq012etx-r5-7520u-16gb-1tb-ssd-15-6-fhd-freedos-p-1163621980?boutiqueId=61&merchantId=105013",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2025/prod/QC_ENRICHMENT/20261117/17/f46a3b62-7379-35be-a768-bf8cf4a0ca27/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2024/prod/QC_ENRICHMENT/20261117/17/e8609698-a827-3e7e-8679-f391d858ee77/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2023/prod/QC_ENRICHMENT/20261117/17/bcaa40f3-2db4-3861-807d-bd2904fb0a2e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2024/prod/QC_ENRICHMENT/20261117/17/60462c0a-cdda-3cfe-bbe4-1b80ec04e957/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty2024/prod/QC_ENRICHMENT/20261117/17/0ec564e2-f1e5-30e4-83f3-11402c50cfac/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 37899,
+                    "original": null,
+                    "discounted": 34399
+                },
+                "rating": {
+                    "average": 3,
+                    "count": 2
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 105013,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "383"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 892862019
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 27,
+                "id": 967027433,
+                "listingId": "a465ac25b23094deb5338b626e5ecdfa",
+                "name": "Ideapad Slim 3 Intel Core I5 13420H 16GB 512GB SSD Windows 11 Pro",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-intel-core-i5-13420h-16gb-512gb-ssd-windows-11-pro-p-967027433?boutiqueId=61&merchantId=557390",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1842/prod/QC_ENRICHMENT/20260325/12/195cff25-addc-3f72-81c2-806c3ee79e36/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1842/prod/QC_ENRICHMENT/20260325/12/3bb8b37a-7fcc-3e17-a5e8-1781a989a001/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1842/prod/QC_ENRICHMENT/20260325/12/b3f6e22c-4c51-33a8-9609-b49be32aaf85/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1843/prod/QC_ENRICHMENT/20260325/12/47d8fbbe-226d-3018-9924-3ce47d50fe43/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1844/prod/QC_ENRICHMENT/20260325/12/8e28fbd5-b1ee-3f4e-9281-573ac1bf252d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1842/prod/QC_ENRICHMENT/20260325/12/a5bebeec-f078-369a-b45f-07d0d43febf8/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 40177.95,
+                    "original": null,
+                    "discounted": 40177.95
+                },
+                "rating": {
+                    "average": 4.521739130434782,
+                    "count": 46
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 557390,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "1K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 734036601
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 28,
+                "id": 1065426717,
+                "listingId": "ee80c77e69067d5863788af8ef153fba",
+                "name": "IdeaPad Slim 3 16IRH10 Intel Core i5-13420H 16GB 512GB SSD 16\" WUXGA IPS Panel Fdos 83K20009TR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16irh10-intel-core-i5-13420h-16gb-512gb-ssd-16-wuxga-ips-panel-fdos-83k20009tr-p-1065426717?boutiqueId=61&merchantId=104683",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1800/prod/QC_ENRICHMENT/20251218/14/e783c6b9-0b66-3e5f-975f-6edf42a1f6b9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1798/prod/QC_PREP/20251212/10/3a11fa24-056c-386f-9027-d0a6d865e944/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1799/prod/QC_PREP/20251212/10/fb061b4e-d7a2-3349-b224-a1982d3ec0db/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1799/prod/QC_PREP/20251212/10/986bd82d-8f53-3e49-8c26-1b25f7eb64c0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1798/prod/QC_PREP/20251212/10/944da7bc-b48c-3985-9c92-06e46ab9a7e4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1799/prod/QC_PREP/20251212/10/f3851094-3a36-31a9-a188-e3bc87067c71/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1798/prod/QC_PREP/20251212/10/8d4a19c3-7a88-3b00-9733-771e9173345d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1799/prod/QC_PREP/20251212/10/3e87334c-5f9b-3275-908e-07aa618defc0/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 37999,
+                    "original": 38999,
+                    "discounted": 37999
+                },
+                "rating": {
+                    "average": 4.519230769230769,
+                    "count": 52
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 104683,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 807184887
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 29,
+                "id": 1160858853,
+                "listingId": "2e2843cad8104904dce108be2f34d2be",
+                "name": "IdeaPad Slim 3 16ARP10 83K800DKTR-02 AMD Ryzen 7-170 16GB 512GB SSD 16\" IPS Freedos",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-16arp10-83k800dktr-02-amd-ryzen-7-170-16gb-512gb-ssd-16-ips-freedos-p-1160858853?boutiqueId=61&merchantId=106198",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1932/prod/QC_PREP/20260625/15/84b48478-1ecf-371e-aae7-5aca1ff7a376/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1935/prod/QC_PREP/20260625/15/8099b51a-ad4f-3c10-bf1b-9445ec07df8a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260625/15/7242fe18-1bb6-3e92-8ec6-c026a4eb3c60/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1920/prod/QC_PREP/20260625/15/163185fe-d5fb-307a-a01c-5d9b72f3372b/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1937/prod/QC_PREP/20260625/15/eba3157a-8ec9-3d76-bcac-0c6c44f5a640/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1939/prod/QC_PREP/20260625/15/02117d7d-13b7-34a9-9832-3881c9b8b0b9/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1897/prod/QC_PREP/20260625/15/0e9ee59c-d473-3579-9cba-d02c52505992/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1905/prod/QC_PREP/20260625/15/b5987b88-60a7-3ef0-9190-1e58de800448/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 41999,
+                    "original": null,
+                    "discounted": 38999
+                },
+                "rating": {
+                    "average": null,
+                    "count": null
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 106198,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "212"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 890529337
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 30,
+                "id": 1107978239,
+                "listingId": "6f7cea111e3b01b2fbc733121284541b",
+                "name": "IdeaPad Slim 3 AMD Ryzen 5 7520U 16GB 512GB SSD W11PRO 15.6\" FHD 82XQ00SFTX",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-amd-ryzen-5-7520u-16gb-512gb-ssd-w11pro-15-6-fhd-82xq00sftx-p-1107978239?boutiqueId=61&merchantId=153128",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1828/prod/QC_PREP/20260221/17/9ba746a0-8c66-32ce-9cd7-4299a16191d5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1782/prod/QC_PREP/20251029/18/750a6b9e-a7b2-38e2-8805-3be153530c05/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1784/prod/QC_PREP/20251029/18/defc293c-1f4f-39f3-8026-f0e4ca53664d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1784/prod/QC_PREP/20251029/18/dfc1f4a9-7e74-3232-877e-7bd007f9f810/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1782/prod/QC_PREP/20251029/18/1fe44014-937f-3413-8d21-a54c7343fd1d/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 34728.41,
+                    "original": null,
+                    "discounted": 34728.41
+                },
+                "rating": {
+                    "average": 5,
+                    "count": 4
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 153128,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "246"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": false,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": true,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 844945003
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "turuncu_kampanya_urunu",
+                        "displayName": "Çok Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 31,
+                "id": 950670270,
+                "listingId": "ba4da7ceae9a04e751827eaf84b961b3",
+                "name": "IdeaPad Slim 5 AMD Ryzen 7 7735HS 16 GB LPDDR5x 6400 MHz 512 GB Freedos 13.3 Inç 83J2003QTR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-5-amd-ryzen-7-7735hs-16-gb-lpddr5x-6400-mhz-512-gb-freedos-13-3-inc-83j2003qtr-p-950670270?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1907/prod/QC_ENRICHMENT/20260817/16/5d428d44-6821-30c5-bd8c-7ae4645ff536/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1717/prod/QC_ENRICHMENT/20250730/23/5512e282-6340-3d3d-b64a-6049fdf5d0ce/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1717/prod/QC_ENRICHMENT/20250730/23/103a6915-4f0b-3fbc-ab40-1a77a1fa30a7/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1718/prod/QC_ENRICHMENT/20250730/23/9bff8abb-e7a0-3ee4-bcb4-004e0c74ad7d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1717/prod/QC_ENRICHMENT/20250730/23/7e9ce623-4432-342a-b369-1df99a100d85/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1716/prod/QC_ENRICHMENT/20250730/23/c59463aa-b42f-38fe-9bdf-6b5fec401817/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1717/prod/QC_ENRICHMENT/20250730/23/1427841a-06f0-3ba5-b5cf-dedac90b29a4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1717/prod/QC_ENRICHMENT/20250730/23/f71ba0d0-516c-3732-9ecf-6ebc486a8f72/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 50999,
+                    "original": null,
+                    "discounted": 47499
+                },
+                "rating": {
+                    "average": 4.684210526315789,
+                    "count": 57
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "2K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 720896673
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 32,
+                "id": 1111357842,
+                "listingId": "cd550ed08ee29dc6a0536d96ddc5dc8e",
+                "name": "IdeaPad Slim 5 AMD Ryzen 7 7735HS 16 GB LPDDR5x 6400 MHz 512 GB Freedos 13.3 Inç 83J2004STR",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-5-amd-ryzen-7-7735hs-16-gb-lpddr5x-6400-mhz-512-gb-freedos-13-3-inc-83j2004str-p-1111357842?boutiqueId=61&merchantId=118352",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1913/prod/QC_ENRICHMENT/20260817/13/11ef5083-3b30-38f8-ae46-8472d2e57c29/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1831/prod/QC_PREP/20260227/18/291d5c0d-21b4-3b0a-bc84-f789d7253a4e/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_ENRICHMENT/20260228/00/03b03d62-91e0-3ba8-b14b-7bbabc24a657/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1831/prod/QC_ENRICHMENT/20260228/00/a1bbab60-bf97-3519-82e9-165bd202c372/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_ENRICHMENT/20260228/00/c3cb5610-223b-36d2-9ae8-623328e3ff33/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1830/prod/QC_ENRICHMENT/20260228/00/d082c569-774c-3606-a8bb-6fb7b8996be5/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1832/prod/QC_ENRICHMENT/20260228/00/8906d85d-5fd6-3cfe-a532-a587805c4db0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1830/prod/QC_ENRICHMENT/20260228/00/1075e44c-16cf-3ce8-9d79-c4a5cec0103c/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 50999,
+                    "original": null,
+                    "discounted": 47499
+                },
+                "rating": {
+                    "average": 4.6,
+                    "count": 15
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 118352,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "1K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 847929390
+                },
+                "promotions": [
+                    {
+                        "id": 31490035,
+                        "name": "20000 TL'ye 3000 TL İndirim",
+                        "shortName": "Çok Al Az Öde"
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "hesapli_urunler",
+                        "displayName": "Hesaplı Ürünler",
+                        "type": "AffordableProducts"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            },
+            {
+                "position": 33,
+                "id": 985406503,
+                "listingId": "efb084fc02046cfa3bbf685d9921a346",
+                "name": "IdeaPad 5 2-in-1 i5 13420H 83KX005CTR 8GB 512GB SSD W11 Home 14\" WUXGA Dokunmatik + Kalem",
+                "url": "https://www.trendyol.com/lenovo/ideapad-5-2-in-1-i5-13420h-83kx005ctr-8gb-512gb-ssd-w11-home-14-wuxga-dokunmatik-kalem-p-985406503?boutiqueId=61&merchantId=1067068",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1754/prod/QC_PREP/20250910/21/80a87ee1-b2c5-3ed3-98a5-71f63ca6247c/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1753/prod/QC_PREP/20250910/21/83690c9c-89a2-3525-a427-cafd414cdf57/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1754/prod/QC_PREP/20250910/21/767e515c-efe2-3419-91c8-f022db50f662/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1753/prod/QC_PREP/20250910/21/8680b18d-7d76-3dc8-b669-ca2f919b50b0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1950/prod/QC_ENRICHMENT/20260830/20/b987eacd-946a-3ff6-b6a6-c1434c5c9e00/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1752/prod/QC_PREP/20250910/21/0967ad84-41ba-3f86-88b5-e38eaddf9342/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1951/prod/QC_ENRICHMENT/20260830/20/681615f3-df3e-3411-9ab6-0c14da10bd6d/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1950/prod/QC_ENRICHMENT/20260830/20/7730d271-2900-341b-9f14-3fcb61d58a50/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 43499,
+                    "original": null,
+                    "discounted": 43499
+                },
+                "rating": {
+                    "average": 4.732142857142857,
+                    "count": 56
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 1067068,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "4K"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 750433695
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 34,
+                "id": 1221624703,
+                "listingId": "b9188d1b3acab30e5ab09e213da474a4",
+                "name": "Ideapad Slim 3 13.Nesil Core i5 13420H-16Gb-512Gb Ssd-16inc-W11",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-13-nesil-core-i5-13420h-16gb-512gb-ssd-16inc-w11-p-1221624703?boutiqueId=61&merchantId=1361640",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1965/prod/QC_PREP/20261001/10/c1720bd8-b99e-3fe0-b260-995027ae1735/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1965/prod/QC_PREP/20261001/10/0e835057-3016-385e-85f4-94ee95ec07fd/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1965/prod/QC_PREP/20261001/10/2e753ffa-95f3-3dd9-8b0a-5bc44922c0b8/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1967/prod/QC_PREP/20261001/10/69af0a76-4acb-3393-ac14-9120db2a4d61/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1967/prod/QC_PREP/20261001/10/c537303b-57ac-3f58-9634-94375ec331ec/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 47499,
+                    "original": null,
+                    "discounted": 47499
+                },
+                "rating": {
+                    "average": 5,
+                    "count": 1
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 1361640,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "178"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 941308576
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "turuncu_kampanya_urunu",
+                        "displayName": "Çok Avantajlı Ürün",
+                        "type": "CampaignBadge"
+                    },
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "Intel Core i5"
+                    }
+                ]
+            },
+            {
+                "position": 35,
+                "id": 1086259986,
+                "listingId": "e4dd24a82de4f508ca7921332f131dbc",
+                "name": "IDEAPAD SLIM 3 82XQ00RWTX AMD RYZEN 5 7520U 8GB RAM 512GB SSD 15.6\" DOS",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-82xq00rwtx-amd-ryzen-5-7520u-8gb-ram-512gb-ssd-15-6-dos-p-1086259986?boutiqueId=61&merchantId=616776",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1810/prod/QC_PREP/20260116/12/ca96c9c4-6bf3-32b5-b20f-7878ba1cf23a/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1810/prod/QC_PREP/20260116/12/44e73f56-78c4-3509-a820-3b10311f71a4/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1811/prod/QC_PREP/20260116/12/10103f84-44d6-3755-b122-d5688398f987/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1810/prod/QC_PREP/20260116/12/0b9bc076-3e49-38d7-a3be-94a0ac524a88/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1810/prod/QC_PREP/20260116/12/8071d5b4-4146-3751-86f3-ffebd7937ffe/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 25999,
+                    "original": 27999,
+                    "discounted": 25999
+                },
+                "rating": {
+                    "average": 5,
+                    "count": 1
+                },
+                "hasReviewPhoto": false,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 616776,
+                    "isOfficial": false
+                },
+                "socialProof": {
+                    "favoriteCount": "721"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": true,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 825753127
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft9",
+                        "displayName": "Peşin Fiyatına 9 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 5"
+                    }
+                ]
+            },
+            {
+                "position": 36,
+                "id": 945168182,
+                "listingId": "20865e14bcf1e43d1a1f7ca9e17be8b6",
+                "name": "Ideapad Slim 3 Ryzen 7 5825u 16gb 512gb Ssd 15.6\" Fhd W11 laptop 82xm00u5tx",
+                "url": "https://www.trendyol.com/lenovo/ideapad-slim-3-ryzen-7-5825u-16gb-512gb-ssd-15-6-fhd-w11-laptop-82xm00u5tx-p-945168182?boutiqueId=61&merchantId=275331",
+                "brand": {
+                    "id": 13948,
+                    "name": "LENOVO"
+                },
+                "category": {
+                    "id": 1583,
+                    "name": "Dizüstü Bilgisayar"
+                },
+                "images": [
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1693/prod/QC_PREP/20250616/09/b4f969ae-fcff-3df5-a467-96f346e0a7c6/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1693/prod/QC_PREP/20250616/09/a47cbbc4-3987-3fa0-8cd0-cef68e9540a0/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1694/prod/QC_PREP/20250616/09/7828bca5-e3e5-3e9a-a844-45ecbca25d50/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1693/prod/QC_PREP/20250616/09/218fd5bf-ae5f-3596-9652-4bbbc37aa812/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1692/prod/QC_PREP/20250616/09/2c1bee89-6864-34b7-a0c2-ecc76ef83239/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1694/prod/QC_PREP/20250616/09/d9acea4c-3781-30da-aeb0-702821c5a6bd/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1693/prod/QC_PREP/20250616/09/62df9796-24d0-3a7d-935e-1ca48cc5fe46/1_org_zoom.jpg",
+                    "https://cdn.dsmcdn.com/mnresize/400/-/ty1692/prod/QC_PREP/20250616/09/8ee36dfc-840e-3c1c-a40b-825385b0ed9e/1_org_zoom.jpg"
+                ],
+                "price": {
+                    "currency": "TL",
+                    "current": 43000,
+                    "original": 45000,
+                    "discounted": 43000
+                },
+                "rating": {
+                    "average": 4.5,
+                    "count": 16
+                },
+                "hasReviewPhoto": true,
+                "isSponsored": false,
+                "advert": null,
+                "topRankingBadge": null,
+                "seller": {
+                    "merchantId": 275331,
+                    "isOfficial": true
+                },
+                "socialProof": {
+                    "favoriteCount": "664"
+                },
+                "delivery": {
+                    "freeCargo": true,
+                    "rushDelivery": false,
+                    "sameDayShipping": false,
+                    "nextDayDelivery": true
+                },
+                "isSoldOut": false,
+                "hasCollectableCoupon": false,
+                "variant": {
+                    "value": "Tek Ebat",
+                    "isOneSize": true,
+                    "groupId": 716166297
+                },
+                "promotions": [],
+                "tags": [
+                    {
+                        "tag": "installment_pft12",
+                        "displayName": "Peşin Fiyatına 12 Taksit",
+                        "type": "InstallmentBadge"
+                    },
+                    {
+                        "tag": "lowest_price_duration_14",
+                        "displayName": "Son 14 Günün En Düşük Fiyatı",
+                        "type": "LowestPrice"
+                    },
+                    {
+                        "tag": "eventdeal",
+                        "displayName": null,
+                        "type": "EventDealBadge"
+                    }
+                ],
+                "attributes": [
+                    {
+                        "name": "İşlemci Tipi",
+                        "value": "AMD Ryzen 7"
+                    }
+                ]
+            }
+        ]
+    }
+}

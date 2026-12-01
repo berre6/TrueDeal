@@ -1,0 +1,24 @@
+# Gizli ortam değişkenleri
+.env
+.env.*
+
+# Python sanal ortamı
+.venv/
+venv/
+
+# Python önbelleği
+__pycache__/
+*.py[cod]
+
+# Test ve analiz önbelleği
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editör ayarları
+.vscode/
+.idea/
+
+# İşletim sistemi dosyaları
+.DS_Store
+Thumbs.db
