@@ -9,31 +9,36 @@ from src.data_pipeline import run_pipeline, run_multi_brand_pipeline
 from src.collection_config import get_all_queries
 
 
+
 def test_run_pipeline_success(tmp_path):
-    """Pipeline'ın toplama, dönüştürme ve fiyat geçmişi adımlarını test eder."""
+    """Pipeline'ın gerçek snapshot ve fiyat geçmişi işlemlerini test eder."""
 
     fake_json_path = tmp_path / "trendyol_lenovo_test.json"
 
     fake_dataframe = pd.DataFrame([
-        {"product_id": "123", "product_name": "Test Laptop"},
-        {"product_id": "456", "product_name": "Test Laptop 2"}
-    ])
-
-    fake_snapshots = pd.DataFrame([
         {
             "source": "trendyol",
+            "product_id": "123",
             "listing_id": "A123",
-            "observed_at": "2026-11-30T10:00:00Z",
+            "merchant_id": "501",
+            "observed_at": "2026-12-01T10:00:00Z",
             "current_price": 35000,
-        }
-    ])
-
-    fake_history = pd.DataFrame([
+            "original_price": 38000,
+            "discounted_price": 35000,
+            "is_sold_out": False,
+            "product_name": "Test Laptop",
+        },
         {
             "source": "trendyol",
-            "listing_id": "A123",
-            "current_price": 35000,
-            "previous_price": None,
+            "product_id": "456",
+            "listing_id": "B456",
+            "merchant_id": "502",
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": 42000,
+            "original_price": 45000,
+            "discounted_price": 42000,
+            "is_sold_out": False,
+            "product_name": "Test Laptop 2",
         }
     ])
 
@@ -54,12 +59,6 @@ def test_run_pipeline_success(tmp_path):
         "src.data_pipeline.process_api_response",
         return_value=fake_dataframe
     ) as mock_process, patch(
-        "src.data_pipeline.create_snapshots_from_json",
-        return_value=fake_snapshots
-    ) as mock_snapshots, patch(
-        "src.data_pipeline.calculate_price_history",
-        return_value=fake_history
-    ) as mock_history, patch(
         "src.data_pipeline.SNAPSHOT_CSV_PATH",
         snapshot_path
     ), patch(
@@ -86,20 +85,24 @@ def test_run_pipeline_success(tmp_path):
         output_path=expected_csv_path
     )
 
-    mock_snapshots.assert_called_once_with(
-        input_path=fake_json_path,
-        output_path=snapshot_path
-    )
+    saved_snapshots = pd.read_csv(snapshot_path)
+    saved_history = pd.read_csv(history_path)
 
-    mock_history.assert_called_once_with(fake_snapshots)
+    assert len(saved_snapshots) == 2
+    assert len(saved_history) == 2
 
-    assert history_path.exists()
+    assert "merchant_id" in saved_snapshots.columns
+    assert "merchant_id" in saved_history.columns
+
+    assert set(saved_history["merchant_id"].astype(str)) == {"501", "502"}
+
     assert result["raw_json_path"] == fake_json_path
     assert result["csv_path"] == expected_csv_path
     assert result["product_count"] == 2
     assert result["snapshot_path"] == snapshot_path
-    assert result["snapshot_count"] == 1
+    assert result["snapshot_count"] == 2
     assert result["history_path"] == history_path
+
 
 
 def test_pipeline_stops_when_collection_fails():
@@ -111,15 +114,18 @@ def test_pipeline_stops_when_collection_fails():
     ) as mock_collect, patch(
         "src.data_pipeline.process_api_response"
     ) as mock_process, patch(
-        "src.data_pipeline.create_snapshots_from_json"
-    ) as mock_snapshots:
+        "src.data_pipeline.create_price_snapshots"
+    ) as mock_create_snapshots, patch(
+        "src.data_pipeline.save_price_snapshots"
+    ) as mock_save_snapshots:
 
         with pytest.raises(RuntimeError, match="API bağlantı hatası"):
             run_pipeline("Lenovo")
 
     mock_collect.assert_called_once()
     mock_process.assert_not_called()
-    mock_snapshots.assert_not_called()
+    mock_create_snapshots.assert_not_called()
+    mock_save_snapshots.assert_not_called()
 
 
 def test_multi_brand_pipeline_success():

@@ -6,7 +6,8 @@ from src.process_api_response import process_api_response
 from src.collection_config import get_all_queries
 from src.price_snapshot import (
     SNAPSHOT_CSV_PATH,
-    create_snapshots_from_json,
+    create_price_snapshots,
+    save_price_snapshots,
 )
 from src.price_history import calculate_price_history
 
@@ -43,16 +44,19 @@ def run_pipeline(query, page=1, page_size=3, sort="SCORE"):
         output_path=csv_path
     )
 
-    # 3. Ham JSON'dan fiyat snapshot'larını oluştur ve kaydet.
-    snapshots_df = create_snapshots_from_json(
-        input_path=raw_json_path,
-        output_path=SNAPSHOT_CSV_PATH
+    # 3. Ürün tablosundan fiyat snapshot'larını oluştur.
+    new_snapshots_df = create_price_snapshots(products_df)
+
+    # 4. Yeni snapshot'ları mevcut kayıtlarla birleştir ve kaydet.
+    snapshots_df = save_price_snapshots(
+        new_snapshots_df,
+        SNAPSHOT_CSV_PATH
     )
 
-    # 4. Biriken bütün snapshot'lardan fiyat geçmişini hesapla.
+    # 5. Birikmiş bütün snapshot'lardan fiyat geçmişini hesapla.
     history_df = calculate_price_history(snapshots_df)
 
-    # 5. Güncel fiyat geçmişini CSV dosyasına kaydet.
+    # 6. Güncel fiyat geçmişini CSV dosyasına kaydet.
     history_df.to_csv(
         PRICE_HISTORY_PATH,
         index=False,

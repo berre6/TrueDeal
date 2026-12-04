@@ -75,7 +75,7 @@ def extract_products(data):
     if not isinstance(products, list):
         raise ValueError("API yanıtındaki products alanı bir liste olmalıdır.")
 
-    fetched_at = data.get("fetchedAt")
+    observed_at = data.get("fetchedAt")
     source = data.get("platform")
     search_query = response_data.get("query")
 
@@ -98,7 +98,6 @@ def extract_products(data):
         seller = _get_dict(product.get("seller"))
         rating = _get_dict(product.get("rating"))
 
-        # Promosyon ve etiket bilgilerini JSON metnine dönüştür
         promotions = _serialize_metadata(
             product.get("promotions"),
             ["id", "name", "shortName"]
@@ -110,44 +109,36 @@ def extract_products(data):
         )
 
         row = {
-            # Ürün ve ilan kimlikleri
             "product_id": product.get("id"),
             "listing_id": product.get("listingId"),
 
-            # Ürün bilgileri
             "product_name": product.get("name"),
             "brand": brand.get("name"),
             "category": category.get("name"),
             "product_url": product.get("url"),
 
-            # Fiyat bilgileri
             "current_price": price.get("current"),
             "original_price": price.get("original"),
             "discounted_price": price.get("discounted"),
 
-            # Promosyon ve etiket bilgileri
             "promotions": promotions,
             "tags": tags,
 
-            # Satıcı bilgileri
             "merchant_id": seller.get("merchantId"),
             "is_official_seller": seller.get("isOfficial"),
 
-            # Ürün değerlendirmeleri
             "rating": rating.get("average"),
             "review_count": rating.get("count"),
 
-            # İlan bilgileri
             "is_sold_out": product.get("isSoldOut"),
             "position": product.get("position"),
             "is_sponsored": product.get("isSponsored"),
 
-            # API gözlem bilgileri
-            "fetched_at": fetched_at,
+            # Standart gözlem zamanı
+            "observed_at": observed_at,
             "source": source,
             "search_query": search_query,
 
-            # Sayfalama bilgileri
             "api_page": api_page,
             "api_page_size": api_page_size,
             "total_results": total_results,

@@ -4,12 +4,13 @@ import pandas as pd
 
 def calculate_price_history(snapshots):
     """
-    Her ilanın zaman içindeki fiyat değişimini hesaplar.
+    Her ilanın belirli bir satıcıdaki zaman içindeki fiyat değişimini hesaplar.
     """
 
     required_columns = {
         "source",
         "listing_id",
+        "merchant_id",
         "observed_at",
         "current_price",
     }
@@ -37,12 +38,18 @@ def calculate_price_history(snapshots):
     if history["observed_at"].isna().any():
         raise ValueError("Geçersiz gözlem tarihi bulundu.")
 
+    grouping_columns = [
+        "source",
+        "listing_id",
+        "merchant_id",
+    ]
+
     history = history.sort_values(
-        ["source", "listing_id", "observed_at"]
+        grouping_columns + ["observed_at"]
     ).copy()
 
     grouped_prices = history.groupby(
-        ["source", "listing_id"]
+        grouping_columns
     )["current_price"]
 
     history["previous_price"] = grouped_prices.shift(1)
@@ -53,7 +60,8 @@ def calculate_price_history(snapshots):
 
     history["price_change_percent"] = (
         history["price_difference"]
-        / history["previous_price"]
+        .div(history["previous_price"])
+        .where(history["previous_price"] != 0)
         * 100
     )
 

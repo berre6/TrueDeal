@@ -106,6 +106,8 @@ def test_extract_products_success(sample_api_response):
     assert df.iloc[0]["current_price"] == 25000
     assert df.iloc[0]["merchant_id"] == "merchant-1"
     assert df.iloc[0]["rating"] == 4.5
+    assert df.iloc[0]["observed_at"] == "2026-11-29T12:00:00Z"
+    assert "fetched_at" not in df.columns
 
 
 def test_extract_products_preserves_missing_values():

@@ -1,10 +1,14 @@
+
 import numpy as np
+import pandas as pd
 import pytest
 
 from src.price_analysis import (
     filter_valid_prices,
     get_price_statistics,
-    calculate_price_changes
+    calculate_price_changes,
+    calculate_advertised_discount,
+    analyze_advertised_discounts,
 )
 
 
@@ -25,6 +29,12 @@ def test_get_price_statistics():
     assert result["median"] == 2000
     assert result["minimum"] == 1000
     assert result["maximum"] == 3000
+    assert result["standard_deviation"] == pytest.approx(np.std(prices))
+
+
+def test_get_price_statistics_empty_input():
+    with pytest.raises(ValueError):
+        get_price_statistics([])
 
 
 def test_calculate_price_changes():
@@ -41,3 +51,106 @@ def test_calculate_price_changes_with_one_price():
 
     with pytest.raises(ValueError):
         calculate_price_changes(prices)
+
+
+@pytest.mark.parametrize(
+    "original_price, current_price, expected_amount, expected_percentage",
+    [
+        (30000, 24000, 6000, 20),
+        (25000, 20000, 5000, 20),
+        (20000, 20000, 0, 0),
+        (20000, 22000, -2000, -10),
+    ],
+)
+def test_calculate_advertised_discount(
+    original_price,
+    current_price,
+    expected_amount,
+    expected_percentage,
+):
+    result = calculate_advertised_discount(
+        original_price,
+        current_price
+    )
+
+    assert result["discount_amount"] == expected_amount
+    assert result["discount_percentage"] == expected_percentage
+
+
+@pytest.mark.parametrize(
+    "original_price, current_price",
+    [
+        (0, 1000),
+        (-1000, 500),
+        (1000, 0),
+        (1000, -500),
+        (np.inf, 1000),
+        (1000, np.nan),
+    ],
+)
+def test_calculate_advertised_discount_invalid_prices(
+    original_price,
+    current_price,
+):
+    with pytest.raises(ValueError):
+        calculate_advertised_discount(
+            original_price,
+            current_price
+        )
+
+
+def test_analyze_advertised_discounts():
+    products = pd.DataFrame([
+        {
+            "product_name": "Test Laptop",
+            "original_price": 30000,
+            "current_price": 24000,
+            "discounted_price": 24000,
+            "promotions": "[]",
+            "tags": "[]",
+        },
+        {
+            "product_name": "Test Laptop 2",
+            "original_price": 20000,
+            "current_price": 22000,
+            "discounted_price": 22000,
+            "promotions": "[]",
+            "tags": "[]",
+        },
+    ])
+
+    result = analyze_advertised_discounts(products)
+
+    assert len(result) == 2
+    assert result.iloc[0]["discount_amount"] == 6000
+    assert result.iloc[0]["discount_percentage"] == 20
+    assert result.iloc[0]["discount_status"] == "price_reduction_claimed"
+    assert result.iloc[1]["discount_status"] == "price_increased"
+
+
+def test_analyze_advertised_discounts_missing_columns():
+    products = pd.DataFrame([
+        {"product_name": "Test Laptop"}
+    ])
+
+    with pytest.raises(ValueError, match="Eksik sütunlar"):
+        analyze_advertised_discounts(products)
+
+
+def test_analyze_advertised_discounts_promotions_and_tags():
+    products = pd.DataFrame([
+        {
+            "product_name": "Test Laptop",
+            "original_price": 30000,
+            "current_price": 24000,
+            "discounted_price": 24000,
+            "promotions": '[{"name": "Campaign"}]',
+            "tags": '[{"type": "LowestPrice"}]',
+        }
+    ])
+
+    result = analyze_advertised_discounts(products)
+
+    assert result.iloc[0]["has_promotion"]
+    assert result.iloc[0]["promotion_count"] == 1
+    assert result.iloc[0]["has_lowest_price_tag"]

@@ -18,7 +18,7 @@ SNAPSHOT_COLUMNS = [
     "product_id",
     "listing_id",
     "merchant_id",
-    "fetched_at",
+    "observed_at",
     "current_price",
     "original_price",
     "discounted_price",
@@ -29,7 +29,7 @@ SNAPSHOT_KEY_COLUMNS = [
     "source",
     "listing_id",
     "merchant_id",
-    "fetched_at",
+    "observed_at",
 ]
 
 
@@ -96,7 +96,9 @@ def save_price_snapshots(
         raise TypeError("Girdi bir Pandas DataFrame olmalıdır.")
 
     if list(snapshots_df.columns) != SNAPSHOT_COLUMNS:
-        raise ValueError("Snapshot sütunları beklenen yapıda değil.")
+        raise ValueError(
+            "Snapshot sütunları beklenen yapıda değil."
+        )
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -104,10 +106,32 @@ def save_price_snapshots(
     if output_path.exists():
         existing_df = pd.read_csv(output_path)
 
+        if set(existing_df.columns) != set(SNAPSHOT_COLUMNS):
+            missing_columns = [
+                column
+                for column in SNAPSHOT_COLUMNS
+                if column not in existing_df.columns
+            ]
+
+            unexpected_columns = [
+                column
+                for column in existing_df.columns
+                if column not in SNAPSHOT_COLUMNS
+            ]
+
+            raise ValueError(
+                "Mevcut snapshot dosyasının sütun yapısı geçersiz. "
+                f"Eksik sütunlar: {missing_columns}. "
+                f"Beklenmeyen sütunlar: {unexpected_columns}."
+            )
+
+        existing_df = existing_df.reindex(
+            columns=SNAPSHOT_COLUMNS
+        )
+
         snapshots_df = pd.concat(
             [existing_df, snapshots_df],
-            ignore_index=True,
-            sort=False
+            ignore_index=True
         )
 
     snapshots_df = remove_duplicate_snapshots(snapshots_df)
