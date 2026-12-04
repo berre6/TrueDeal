@@ -194,3 +194,100 @@ def test_missing_required_column_raises_error():
 
     with pytest.raises(ValueError, match="merchant_id"):
         calculate_price_history(snapshots)
+
+def test_duplicate_snapshots_with_same_price_are_deduplicated():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 34000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert len(result) == 2
+    assert result["previous_price"].iloc[1] == 35000
+
+
+def test_conflicting_prices_at_same_timestamp_raise_error():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 34000,
+        },
+    ])
+
+    with pytest.raises(ValueError, match="Aynı gözlem zamanında farklı fiyatlar"):
+        calculate_price_history(snapshots)
+
+
+
+def test_invalid_price_does_not_break_price_history():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": "geçersiz",
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-30T10:00:00Z",
+            "current_price": 34000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": 33000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert len(result) == 4
+    assert pd.isna(result["current_price"].iloc[1])
+
+    assert result["previous_price"].iloc[2] == 35000
+    assert result["price_difference"].iloc[2] == -1000
+
+    assert result["previous_price"].iloc[3] == 34000
+    assert result["price_difference"].iloc[3] == -1000

@@ -44,15 +44,58 @@ def calculate_price_history(snapshots):
         "merchant_id",
     ]
 
+    snapshot_key_columns = grouping_columns + ["observed_at"]
+
+    valid_identity_mask = history[
+        grouping_columns
+    ].notna().all(axis=1)
+
+    duplicate_mask = (
+        history.duplicated(
+            subset=snapshot_key_columns,
+            keep=False
+        )
+        & valid_identity_mask
+    )
+
+    duplicate_records = history.loc[duplicate_mask]
+
+    conflicting_prices = (
+        duplicate_records
+        .groupby(snapshot_key_columns)["current_price"]
+        .nunique(dropna=False)
+    )
+
+    if (conflicting_prices > 1).any():
+        raise ValueError(
+            "Aynı gözlem zamanında farklı fiyatlar bulundu."
+        )
+
+    history = history.loc[
+        ~(
+            history.duplicated(
+                subset=snapshot_key_columns,
+                keep="first"
+            )
+            & valid_identity_mask
+        )
+    ].copy()
+
     history = history.sort_values(
         grouping_columns + ["observed_at"]
     ).copy()
 
-    grouped_prices = history.groupby(
-        grouping_columns
-    )["current_price"]
+    # Her ilan ve satıcı için son geçerli fiyatı takip et.
+    history["_last_valid_price"] = (
+        history.groupby(grouping_columns)["current_price"]
+        .ffill()
+    )
 
-    history["previous_price"] = grouped_prices.shift(1)
+    grouped_prices = history.groupby(grouping_columns)
+
+    history["previous_price"] = (
+        grouped_prices["_last_valid_price"].shift(1)
+    )
 
     history["price_difference"] = (
         history["current_price"] - history["previous_price"]
@@ -64,5 +107,8 @@ def calculate_price_history(snapshots):
         .where(history["previous_price"] != 0)
         * 100
     )
+
+    # Yardımcı hesaplama sütununu sonuçtan çıkar.
+    history = history.drop(columns=["_last_valid_price"])
 
     return history
