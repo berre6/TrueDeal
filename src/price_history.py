@@ -108,6 +108,13 @@ def calculate_price_history(snapshots):
         * 100
     )
 
+    # Ardışık gözlem tarihleri arasındaki süreyi gün cinsinden hesapla.
+    time_difference = grouped_prices["observed_at"].diff()
+
+    history["days_since_previous_observation"] = (
+        time_difference.dt.total_seconds() / 86400
+    )
+
     # Yardımcı hesaplama sütununu sonuçtan çıkar.
     history = history.drop(columns=["_last_valid_price"])
 
