@@ -270,16 +270,66 @@ def create_configuration_key(row):
     return create_reference_configuration_key(row)
 
 
+
 def _integrate_verification_results(
     specs_df,
     verification_df,
     attribute,
     reference_column
 ):
-    """Bir özelliğin doğrulama sonuçlarını ürün tablosuna ekler."""
+    """Doğrulama sonuçlarını benzersiz satır kimliğiyle ürünlere ekler."""
+
+    row_id_column = "_verification_row_id"
+
+    if row_id_column not in specs_df.columns:
+        raise ValueError(
+            "Ürün tablosunda doğrulama satır kimliği bulunamadı."
+        )
+
+    if row_id_column not in verification_df.columns:
+        raise ValueError(
+            "Doğrulama sonuçlarında satır kimliği bulunamadı."
+        )
+
+    if specs_df[row_id_column].isna().any():
+        raise ValueError(
+            "Ürün tablosunda eksik doğrulama satır kimliği bulundu."
+        )
+
+    if verification_df[row_id_column].isna().any():
+        raise ValueError(
+            "Doğrulama sonuçlarında eksik satır kimliği bulundu."
+        )
+
+    if specs_df[row_id_column].duplicated().any():
+        raise ValueError(
+            "Ürün tablosunda tekrarlanan doğrulama satır kimliği bulundu."
+        )
+
+    if verification_df[row_id_column].duplicated().any():
+        raise ValueError(
+            "Doğrulama sonuçlarında tekrarlanan satır kimliği bulundu."
+        )
+
+    specs_ids = set(specs_df[row_id_column])
+    verification_ids = set(verification_df[row_id_column])
+
+    if specs_ids != verification_ids:
+        raise ValueError(
+            "Ürün ve doğrulama kayıtlarının kimlikleri eşleşmiyor."
+        )
+
+    aligned_results = (
+        verification_df
+        .set_index(row_id_column)
+        .reindex(specs_df[row_id_column].tolist())
+        .reset_index(drop=True)
+    )
+
+    specs_df = specs_df.copy()
 
     specs_df[reference_column] = (
-        verification_df[reference_column]
+        aligned_results[reference_column].to_numpy()
     )
 
     accepted_statuses = [
@@ -291,34 +341,49 @@ def _integrate_verification_results(
     verified_column = f"verified_{attribute}"
 
     specs_df[verified_column] = (
-        verification_df[reference_column].where(
-            verification_df["verification_status"].isin(
+        aligned_results[reference_column]
+        .where(
+            aligned_results["verification_status"].isin(
                 accepted_statuses
             )
         )
+        .to_numpy()
     )
 
     specs_df[f"{attribute}_status"] = (
-        verification_df["verification_status"]
+        aligned_results["verification_status"].to_numpy()
     )
 
     specs_df[f"{attribute}_source"] = (
-        verification_df["source_name"]
+        aligned_results["source_name"].to_numpy()
     )
 
     specs_df[f"{attribute}_source_type"] = (
-        verification_df["source_type"]
+        aligned_results["source_type"].to_numpy()
     )
 
     specs_df[f"{attribute}_source_url"] = (
-        verification_df["source_url"]
+        aligned_results["source_url"].to_numpy()
     )
 
     return specs_df
 
 
+
 def integrate_all_verifications(specs_df):
     """Dört donanım özelliğinin doğrulama sonuçlarını birleştirir."""
+
+    row_id_column = "_verification_row_id"
+
+    specs_df = specs_df.copy()
+
+    if row_id_column in specs_df.columns:
+        raise ValueError(
+            "Ürün tablosunda ayrılmış doğrulama kimliği sütunu zaten mevcut."
+        )
+
+    # Her kayıt için analiz süresince geçerli benzersiz kimlik oluştur.
+    specs_df[row_id_column] = range(len(specs_df))
 
     processor_results = verify_processor_information(specs_df)
 
@@ -356,7 +421,11 @@ def integrate_all_verifications(specs_df):
         "reference_screen_size"
     )
 
+    # Geçici kimlik artık gerekli değil.
+    specs_df = specs_df.drop(columns=[row_id_column])
+
     return specs_df
+
 
 
 def analyze_product_specs(df):

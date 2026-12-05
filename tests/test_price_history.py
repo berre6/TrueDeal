@@ -1,4 +1,3 @@
-
 import pandas as pd
 import pytest
 
@@ -195,6 +194,7 @@ def test_missing_required_column_raises_error():
     with pytest.raises(ValueError, match="merchant_id"):
         calculate_price_history(snapshots)
 
+
 def test_duplicate_snapshots_with_same_price_are_deduplicated():
     snapshots = pd.DataFrame([
         {
@@ -248,7 +248,6 @@ def test_conflicting_prices_at_same_timestamp_raise_error():
         calculate_price_history(snapshots)
 
 
-
 def test_invalid_price_does_not_break_price_history():
     snapshots = pd.DataFrame([
         {
@@ -291,3 +290,206 @@ def test_invalid_price_does_not_break_price_history():
 
     assert result["previous_price"].iloc[3] == 34000
     assert result["price_difference"].iloc[3] == -1000
+
+
+def test_missing_identity_records_are_not_deduplicated():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": None,
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": None,
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert len(result) == 2
+    assert result["current_price"].tolist() == [35000, 35000]
+    assert result["previous_price"].isna().all()
+
+
+def test_missing_merchant_records_are_not_deduplicated():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": None,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": None,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert len(result) == 2
+    assert result["current_price"].tolist() == [35000, 35000]
+    assert result["previous_price"].isna().all()
+
+
+def test_different_sources_have_separate_price_histories():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "hepsiburada",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 34000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-30T10:00:00Z",
+            "current_price": 33000,
+        },
+        {
+            "source": "hepsiburada",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": 32000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    trendyol = result[result["source"] == "trendyol"]
+    hepsiburada = result[result["source"] == "hepsiburada"]
+
+    assert pd.isna(trendyol["previous_price"].iloc[0])
+    assert trendyol["previous_price"].iloc[1] == 35000
+
+    assert pd.isna(hepsiburada["previous_price"].iloc[0])
+    assert hepsiburada["previous_price"].iloc[1] == 34000
+
+
+def test_unsorted_snapshots_are_sorted_before_price_calculation():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-30T10:00:00Z",
+            "current_price": 32000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 34000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert result["observed_at"].is_monotonic_increasing
+    assert result["current_price"].tolist() == [35000, 34000, 32000]
+
+    assert pd.isna(result["previous_price"].iloc[0])
+    assert result["previous_price"].iloc[1] == 35000
+    assert result["previous_price"].iloc[2] == 34000
+
+
+def test_duplicate_snapshot_with_invalid_price_raises_error():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 34000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": "geçersiz",
+        },
+    ])
+
+    with pytest.raises(
+        ValueError,
+        match="Aynı gözlem zamanında farklı fiyatlar"
+    ):
+         calculate_price_history(snapshots)
+
+
+def test_unchanged_price_has_zero_change():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 35000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert result["price_difference"].iloc[1] == 0
+    assert result["price_change_percent"].iloc[1] == 0
+
+
+def test_price_increase_is_calculated_correctly():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-28T10:00:00Z",
+            "current_price": 30000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-29T10:00:00Z",
+            "current_price": 33000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert result["previous_price"].iloc[1] == 30000
+    assert result["price_difference"].iloc[1] == 3000
+    assert result["price_change_percent"].iloc[1] == 10

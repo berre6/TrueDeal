@@ -91,6 +91,7 @@ SCREEN_SIZE_REFERENCES = {
 }
 
 
+
 def verify_screen_size_information(specs_df):
     """Çıkarılan ekran boyutlarını referans kataloğuyla karşılaştırır."""
 
@@ -127,7 +128,7 @@ def verify_screen_size_information(specs_df):
             else:
                 status = "conflict"
 
-        results.append({
+        result = {
             "product_name": row["product_name"],
             "model_code": model_code,
             "extracted_screen_size": extracted_screen_size,
@@ -136,9 +137,15 @@ def verify_screen_size_information(specs_df):
             "source_type": source_type,
             "source_name": source_name,
             "source_url": source_url,
-        })
+        }
+
+        if "_verification_row_id" in specs_df.columns:
+            result["_verification_row_id"] = row["_verification_row_id"]
+
+        results.append(result)
 
     return pd.DataFrame(results)
+
 
 
 def main():

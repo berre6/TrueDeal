@@ -1,8 +1,10 @@
+
 import pandas as pd
 
 from src.product_spec_analysis import (
     integrate_all_verifications,
     create_configuration_key,
+    _integrate_verification_results,
 )
 
 
@@ -113,3 +115,54 @@ def test_missing_model_code_does_not_create_configuration_key():
     key = create_configuration_key(result.iloc[0])
 
     assert key is None
+
+
+def test_verification_results_are_matched_by_row_id_not_order():
+    specs_df = pd.DataFrame([
+        {
+            "_verification_row_id": 0,
+            "product_name": "Ürün A",
+        },
+        {
+            "_verification_row_id": 1,
+            "product_name": "Ürün B",
+        },
+    ])
+
+    verification_df = pd.DataFrame([
+        {
+            "_verification_row_id": 1,
+            "reference_ram_gb": 16,
+            "verification_status": "verified_manufacturer",
+            "source_name": "Lenovo PSREF",
+            "source_type": "manufacturer",
+            "source_url": "https://example.com/product-b",
+        },
+        {
+            "_verification_row_id": 0,
+            "reference_ram_gb": 8,
+            "verification_status": "verified_secondary",
+            "source_name": "Epey",
+            "source_type": "secondary",
+            "source_url": "https://example.com/product-a",
+        },
+    ])
+
+    result = _integrate_verification_results(
+        specs_df,
+        verification_df,
+        "ram_gb",
+        "reference_ram_gb",
+    )
+
+    assert result["product_name"].tolist() == [
+        "Ürün A",
+        "Ürün B",
+    ]
+
+    assert result["verified_ram_gb"].tolist() == [8, 16]
+
+    assert result["ram_gb_source"].tolist() == [
+        "Epey",
+        "Lenovo PSREF",
+    ]
