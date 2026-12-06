@@ -9,6 +9,8 @@ from src.price_analysis import (
     calculate_price_changes,
     calculate_advertised_discount,
     analyze_advertised_discounts,
+    analyze_historical_prices,
+    compare_seller_prices,
 )
 
 
@@ -154,3 +156,326 @@ def test_analyze_advertised_discounts_promotions_and_tags():
     assert result.iloc[0]["has_promotion"]
     assert result.iloc[0]["promotion_count"] == 1
     assert result.iloc[0]["has_lowest_price_tag"]
+
+def test_analyze_historical_prices():
+    price_history = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-23T10:00:00Z",
+            "current_price": 1000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-24T10:00:00Z",
+            "current_price": 1200,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-25T10:00:00Z",
+            "current_price": 900,
+        },
+    ])
+
+    result = analyze_historical_prices(price_history)
+
+    assert len(result) == 1
+    assert result.iloc[0]["observation_count"] == 3
+    assert result.iloc[0]["valid_price_count"] == 3
+    assert result.iloc[0]["first_price"] == 1000
+    assert result.iloc[0]["last_price"] == 900
+    assert result.iloc[0]["minimum_price"] == 900
+    assert result.iloc[0]["maximum_price"] == 1200
+    assert result.iloc[0]["average_price"] == pytest.approx(3100 / 3)
+    assert result.iloc[0]["total_change_percent"] == -10
+    assert result.iloc[0]["analysis_status"] == "sufficient_data"
+
+
+def test_analyze_historical_prices_with_one_observation():
+    price_history = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-23T10:00:00Z",
+            "current_price": 1000,
+        },
+    ])
+
+    result = analyze_historical_prices(price_history)
+
+    assert result.iloc[0]["first_price"] == 1000
+    assert result.iloc[0]["last_price"] == 1000
+    assert pd.isna(result.iloc[0]["total_change_percent"])
+    assert result.iloc[0]["analysis_status"] == "insufficient_data"
+
+
+def test_analyze_historical_prices_separates_merchants():
+    price_history = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-23T10:00:00Z",
+            "current_price": 1000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 502,
+            "observed_at": "2026-11-23T10:00:00Z",
+            "current_price": 1500,
+        },
+    ])
+
+    result = analyze_historical_prices(price_history)
+
+    assert len(result) == 2
+    assert set(result["merchant_id"]) == {501, 502}
+
+
+def test_analyze_historical_prices_ignores_invalid_prices():
+    price_history = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-23T10:00:00Z",
+            "current_price": 1000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-24T10:00:00Z",
+            "current_price": 0,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-11-25T10:00:00Z",
+            "current_price": 1200,
+        },
+    ])
+
+    result = analyze_historical_prices(price_history)
+
+    assert result.iloc[0]["observation_count"] == 3
+    assert result.iloc[0]["valid_price_count"] == 2
+    assert result.iloc[0]["first_price"] == 1000
+    assert result.iloc[0]["last_price"] == 1200
+    assert result.iloc[0]["total_change_percent"] == 20
+
+
+def test_analyze_historical_prices_missing_columns():
+    price_history = pd.DataFrame([
+        {"listing_id": "A123", "current_price": 1000}
+    ])
+
+    with pytest.raises(ValueError, match="Eksik sütunlar"):
+        analyze_historical_prices(price_history)
+
+
+
+def test_compare_seller_prices_groups_listings_by_merchant():
+    products = pd.DataFrame([
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A1",
+            "merchant_id": 501,
+            "current_price": 1000,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A2",
+            "merchant_id": 501,
+            "current_price": 900,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "B1",
+            "merchant_id": 502,
+            "current_price": 1100,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert len(result) == 1
+    assert result.iloc[0]["seller_count"] == 2
+    assert result.iloc[0]["listing_count"] == 3
+    assert result.iloc[0]["lowest_price"] == 900
+    assert result.iloc[0]["highest_price"] == 1100
+    assert result.iloc[0]["price_difference"] == 200
+    assert result.iloc[0]["price_difference_percent"] == pytest.approx(
+        200 / 900 * 100
+    )
+    assert result.iloc[0]["comparison_status"] == "partial_comparison"
+
+
+def test_compare_seller_prices_excludes_conflicting_specs():
+    products = pd.DataFrame([
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A1",
+            "merchant_id": 501,
+            "current_price": 1000,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "conflict",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "B1",
+            "merchant_id": 502,
+            "current_price": 1100,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert result.empty
+
+
+def test_compare_seller_prices_excludes_sold_out_listings():
+    products = pd.DataFrame([
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A1",
+            "merchant_id": 501,
+            "current_price": 1000,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "B1",
+            "merchant_id": 502,
+            "current_price": 1100,
+            "is_sold_out": True,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert result.empty
+
+
+def test_compare_seller_prices_requires_multiple_merchants():
+    products = pd.DataFrame([
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A1",
+            "merchant_id": 501,
+            "current_price": 1000,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+        {
+            "brand": "LENOVO",
+            "product_family": "IDEAPAD_SLIM_3",
+            "processor_model": "AMD_RYZEN_5_7520U",
+            "ram_gb": 8,
+            "ssd_gb": 512,
+            "screen_size": 15.6,
+            "model_code": "82XQ00RWTX",
+            "listing_id": "A2",
+            "merchant_id": 501,
+            "current_price": 900,
+            "is_sold_out": False,
+            "processor_status": "unverified",
+            "ram_status": "verified_manufacturer",
+            "ssd_status": "verified_manufacturer",
+            "screen_status": "verified_manufacturer",
+        },
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert result.empty

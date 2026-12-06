@@ -185,25 +185,241 @@ def analyze_advertised_discounts(products):
     return pd.DataFrame(results)
 
 
-if __name__ == "__main__":
-    prices = np.array([25000, 27000, 26500, 24000, 23500])
+def analyze_historical_prices(price_history):
+    """İlanların geçmiş fiyat davranışlarını ayrı ayrı analiz eder."""
 
-    valid_prices = filter_valid_prices(prices)
+    required_columns = {
+        "source",
+        "listing_id",
+        "merchant_id",
+        "observed_at",
+        "current_price",
+    }
 
-    statistics = get_price_statistics(valid_prices)
-    differences, percentage_changes = calculate_price_changes(valid_prices)
+    missing_columns = required_columns - set(price_history.columns)
 
-    print("FİYAT İSTATİSTİKLERİ")
+    if missing_columns:
+        raise ValueError(f"Eksik sütunlar: {sorted(missing_columns)}")
 
-    for name, value in statistics.items():
-        print(f"{name}: {value:.2f}")
+    identity_columns = ["source", "listing_id", "merchant_id"]
 
-    print("\nFİYAT DEĞİŞİMLERİ")
-    print("Fiyat farkları:", differences)
-    print("Yüzdesel değişimler:", np.round(percentage_changes, 2))
+    if price_history[identity_columns].isna().any().any():
+        raise ValueError("İlan ve satıcı kimlik bilgileri eksik olamaz.")
 
-    discount = calculate_advertised_discount(30000, 24000)
+    history = price_history.copy()
 
-    print("\nİLAN EDİLEN İNDİRİM")
-    for name, value in discount.items():
-        print(f"{name}: {value:.2f}")
+    history["observed_at"] = pd.to_datetime(
+        history["observed_at"],
+        errors="coerce",
+        utc=True,
+    )
+
+    if history["observed_at"].isna().any():
+        raise ValueError("Geçersiz gözlem tarihi bulundu.")
+
+    history["current_price"] = pd.to_numeric(
+        history["current_price"],
+        errors="coerce",
+    )
+
+    valid_price_mask = (
+        np.isfinite(history["current_price"])
+        & (history["current_price"] > 0)
+    )
+
+    results = []
+
+    for identity, group in history.groupby(identity_columns):
+        group = group.sort_values("observed_at")
+
+        valid_prices = group.loc[
+            valid_price_mask.loc[group.index],
+            "current_price",
+        ]
+
+        result = {
+            "source": identity[0],
+            "listing_id": identity[1],
+            "merchant_id": identity[2],
+            "observation_count": len(group),
+            "valid_price_count": len(valid_prices),
+            "first_price": np.nan,
+            "last_price": np.nan,
+            "minimum_price": np.nan,
+            "maximum_price": np.nan,
+            "average_price": np.nan,
+            "total_change_percent": np.nan,
+            "analysis_status": "insufficient_data",
+        }
+
+        if len(valid_prices) > 0:
+            result["first_price"] = valid_prices.iloc[0]
+            result["last_price"] = valid_prices.iloc[-1]
+            result["minimum_price"] = valid_prices.min()
+            result["maximum_price"] = valid_prices.max()
+            result["average_price"] = valid_prices.mean()
+
+        if len(valid_prices) >= 2:
+            first_price = result["first_price"]
+            last_price = result["last_price"]
+
+            result["total_change_percent"] = (
+                (last_price - first_price) / first_price
+            ) * 100
+
+            result["analysis_status"] = "sufficient_data"
+
+        results.append(result)
+
+    return pd.DataFrame(results)
+
+
+def compare_seller_prices(products):
+    """Aynı teknik konfigürasyona sahip ürünleri farklı satıcılar arasında karşılaştırır."""
+
+    required_columns = {
+        "brand",
+        "product_family",
+        "processor_model",
+        "ram_gb",
+        "ssd_gb",
+        "screen_size",
+        "model_code",
+        "listing_id",
+        "merchant_id",
+        "current_price",
+        "is_sold_out",
+        "processor_status",
+        "ram_status",
+        "ssd_status",
+        "screen_status",
+    }
+
+    missing_columns = required_columns - set(products.columns)
+
+    if missing_columns:
+        raise ValueError(f"Eksik sütunlar: {sorted(missing_columns)}")
+
+    comparison = products.copy()
+
+    # Karşılaştırma için gerekli özelliklerin eksik olduğu ilanları çıkar.
+    configuration_columns = [
+        "brand",
+        "product_family",
+        "processor_model",
+        "ram_gb",
+        "ssd_gb",
+        "screen_size",
+    ]
+
+    comparison = comparison.dropna(
+        subset=configuration_columns + ["listing_id", "merchant_id"]
+    )
+
+    # Çelişkili teknik özelliklere sahip ilanları kullanma.
+    status_columns = [
+        "processor_status",
+        "ram_status",
+        "ssd_status",
+        "screen_status",
+    ]
+
+    conflict_mask = comparison[status_columns].eq("conflict").any(axis=1)
+    comparison = comparison.loc[~conflict_mask].copy()
+
+    # Yalnızca stokta olduğu açıkça bilinen ilanları kullan.
+    available_values = {False, 0, "false", "False", "FALSE", "0", "no", "No"}
+
+    comparison = comparison[
+        comparison["is_sold_out"].isin(available_values)
+    ].copy()
+
+    # Fiyatları sayısal değerlere dönüştür ve geçersiz fiyatları çıkar.
+    comparison["current_price"] = pd.to_numeric(
+        comparison["current_price"],
+        errors="coerce",
+    )
+
+    valid_price_mask = (
+        np.isfinite(comparison["current_price"])
+        & (comparison["current_price"] > 0)
+    )
+
+    comparison = comparison.loc[valid_price_mask].copy()
+
+    if comparison.empty:
+        return pd.DataFrame()
+
+    # Aynı teknik özelliklere sahip ilanları bir araya getir.
+    grouping_columns = configuration_columns
+
+    results = []
+
+    verified_statuses = {
+        "verified_manufacturer",
+        "verified_secondary",
+    }
+
+    for configuration, group in comparison.groupby(
+        grouping_columns,
+        sort=False,
+        dropna=False,
+    ):
+        # Aynı satıcının birden fazla ilanını tek satıcı olarak değerlendir.
+        seller_prices = (
+            group.groupby("merchant_id")
+            .agg(
+                seller_price=("current_price", "min"),
+                seller_listing_count=("listing_id", "nunique"),
+            )
+            .reset_index()
+        )
+
+        # Gerçek satıcı karşılaştırması için en az iki satıcı gerekir.
+        if len(seller_prices) < 2:
+            continue
+
+        lowest_price = seller_prices["seller_price"].min()
+        highest_price = seller_prices["seller_price"].max()
+
+        price_difference = highest_price - lowest_price
+        price_difference_percent = (
+            price_difference / lowest_price
+        ) * 100
+
+        model_codes = sorted(
+            group["model_code"].dropna().astype(str).unique().tolist()
+        )
+
+        all_specs_verified = all(
+            group[column].isin(verified_statuses).all()
+            for column in status_columns
+        )
+
+        # Farklı model kodları varsa aynı ürün varyantı oldukları kesin değildir.
+        same_model_code = len(model_codes) == 1
+
+        if all_specs_verified and same_model_code:
+            comparison_status = "verified_comparison"
+        else:
+            comparison_status = "partial_comparison"
+
+        results.append({
+            "brand": configuration[0],
+            "product_family": configuration[1],
+            "processor_model": configuration[2],
+            "ram_gb": configuration[3],
+            "ssd_gb": configuration[4],
+            "screen_size": configuration[5],
+            "model_codes": model_codes,
+            "listing_count": group["listing_id"].nunique(),
+            "seller_count": len(seller_prices),
+            "lowest_price": lowest_price,
+            "highest_price": highest_price,
+            "price_difference": price_difference,
+            "price_difference_percent": price_difference_percent,
+            "seller_price_details": seller_prices.to_dict("records"),
+            "comparison_status": comparison_status,
+        })
+
+    return pd.DataFrame(results)
