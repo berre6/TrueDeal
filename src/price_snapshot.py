@@ -57,6 +57,32 @@ def create_price_snapshots(products_df):
         columns=SNAPSHOT_COLUMNS
     ).copy()
 
+    # Gözlem zamanı eksik veya boş olamaz.
+    observed_at = snapshots_df["observed_at"]
+
+    missing_observed_at = (
+        observed_at.isna()
+        | observed_at.astype("string").str.strip().eq("")
+    )
+
+    if missing_observed_at.any():
+        raise ValueError(
+            "Fiyat gözlemlerinde observed_at değeri eksik olamaz."
+        )
+
+    # Gözlem zamanlarının geçerli tarih değerleri olduğunu doğrula.
+    parsed_dates = pd.to_datetime(
+        observed_at,
+        format="ISO8601",
+        errors="coerce",
+        utc=True
+    )
+
+    if parsed_dates.isna().any():
+        raise ValueError(
+            "Geçersiz observed_at tarih değeri bulundu."
+        )
+
     return snapshots_df
 
 

@@ -45,6 +45,33 @@ def test_create_price_snapshots_missing_column(sample_products):
         create_price_snapshots(sample_products)
 
 
+def test_create_price_snapshots_rejects_missing_observed_at(
+    sample_products
+):
+    sample_products.loc[0, "observed_at"] = None
+
+    with pytest.raises(ValueError):
+        create_price_snapshots(sample_products)
+
+
+def test_create_price_snapshots_rejects_empty_observed_at(
+    sample_products
+):
+    sample_products.loc[0, "observed_at"] = ""
+
+    with pytest.raises(ValueError):
+        create_price_snapshots(sample_products)
+
+
+def test_create_price_snapshots_rejects_invalid_observed_at(
+    sample_products
+):
+    sample_products.loc[0, "observed_at"] = "2026-99-99"
+
+    with pytest.raises(ValueError):
+        create_price_snapshots(sample_products)
+
+
 def test_create_price_snapshots_invalid_input():
     with pytest.raises(TypeError):
         create_price_snapshots(["geçersiz veri"])
