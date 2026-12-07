@@ -275,7 +275,7 @@ def analyze_historical_prices(price_history):
 
 
 def compare_seller_prices(products):
-    """Aynı teknik konfigürasyona sahip ürünleri farklı satıcılar arasında karşılaştırır."""
+    """Aynı konfigürasyona ait ilanları satıcılar arasında karşılaştırır."""
 
     required_columns = {
         "brand",
@@ -302,7 +302,6 @@ def compare_seller_prices(products):
 
     comparison = products.copy()
 
-    # Karşılaştırma için gerekli özelliklerin eksik olduğu ilanları çıkar.
     configuration_columns = [
         "brand",
         "product_family",
@@ -312,11 +311,6 @@ def compare_seller_prices(products):
         "screen_size",
     ]
 
-    comparison = comparison.dropna(
-        subset=configuration_columns + ["listing_id", "merchant_id"]
-    )
-
-    # Çelişkili teknik özelliklere sahip ilanları kullanma.
     status_columns = [
         "processor_status",
         "ram_status",
@@ -324,17 +318,27 @@ def compare_seller_prices(products):
         "screen_status",
     ]
 
+    comparison = comparison.dropna(
+        subset=configuration_columns + [
+            "listing_id",
+            "merchant_id",
+        ]
+    )
+
+    # Çelişkili teknik özelliklere sahip ilanları çıkar.
     conflict_mask = comparison[status_columns].eq("conflict").any(axis=1)
     comparison = comparison.loc[~conflict_mask].copy()
 
     # Yalnızca stokta olduğu açıkça bilinen ilanları kullan.
-    available_values = {False, 0, "false", "False", "FALSE", "0", "no", "No"}
+    available_values = {
+        False, 0, "false", "False", "FALSE", "0", "no", "No"
+    }
 
     comparison = comparison[
         comparison["is_sold_out"].isin(available_values)
     ].copy()
 
-    # Fiyatları sayısal değerlere dönüştür ve geçersiz fiyatları çıkar.
+    # Geçersiz fiyatları çıkar.
     comparison["current_price"] = pd.to_numeric(
         comparison["current_price"],
         errors="coerce",
@@ -350,22 +354,17 @@ def compare_seller_prices(products):
     if comparison.empty:
         return pd.DataFrame()
 
-    # Aynı teknik özelliklere sahip ilanları bir araya getir.
-    grouping_columns = configuration_columns
-
-    results = []
-
     verified_statuses = {
         "verified_manufacturer",
         "verified_secondary",
     }
 
-    for configuration, group in comparison.groupby(
-        grouping_columns,
-        sort=False,
-        dropna=False,
-    ):
-        # Aynı satıcının birden fazla ilanını tek satıcı olarak değerlendir.
+    results = []
+    verified_indices = set()
+
+    def create_comparison_result(group, configuration, status):
+        """Bir ürün grubunun satıcı fiyat karşılaştırmasını oluşturur."""
+
         seller_prices = (
             group.groupby("merchant_id")
             .agg(
@@ -375,9 +374,8 @@ def compare_seller_prices(products):
             .reset_index()
         )
 
-        # Gerçek satıcı karşılaştırması için en az iki satıcı gerekir.
         if len(seller_prices) < 2:
-            continue
+            return None
 
         lowest_price = seller_prices["seller_price"].min()
         highest_price = seller_prices["seller_price"].max()
@@ -388,23 +386,14 @@ def compare_seller_prices(products):
         ) * 100
 
         model_codes = sorted(
-            group["model_code"].dropna().astype(str).unique().tolist()
+            group["model_code"]
+            .dropna()
+            .astype(str)
+            .unique()
+            .tolist()
         )
 
-        all_specs_verified = all(
-            group[column].isin(verified_statuses).all()
-            for column in status_columns
-        )
-
-        # Farklı model kodları varsa aynı ürün varyantı oldukları kesin değildir.
-        same_model_code = len(model_codes) == 1
-
-        if all_specs_verified and same_model_code:
-            comparison_status = "verified_comparison"
-        else:
-            comparison_status = "partial_comparison"
-
-        results.append({
+        return {
             "brand": configuration[0],
             "product_family": configuration[1],
             "processor_model": configuration[2],
@@ -419,7 +408,76 @@ def compare_seller_prices(products):
             "price_difference": price_difference,
             "price_difference_percent": price_difference_percent,
             "seller_price_details": seller_prices.to_dict("records"),
-            "comparison_status": comparison_status,
-        })
+            "comparison_status": status,
+        }
+
+    # Kesin karşılaştırmaya uygun ilanları belirle.
+    all_specs_verified = comparison[status_columns].isin(
+        verified_statuses
+    ).all(axis=1)
+
+    # Referans anahtarı varsa kesin karşılaştırma yap.
+    if "reference_configuration_key" in comparison.columns:
+
+        exact_candidates = comparison[
+            all_specs_verified
+            & comparison["reference_configuration_key"].notna()
+        ].copy()
+
+        # Aynı referans konfigürasyonuna sahip ilanları karşılaştır.
+        for reference_key, group in exact_candidates.groupby(
+            "reference_configuration_key",
+            sort=False,
+        ):
+            # Referans anahtarı aynı olsa bile teknik özellikleri kontrol et.
+            same_model_code = (
+              group["model_code"].notna().all()
+              and group["model_code"].nunique(dropna=False) == 1
+     )
+
+            same_technical_configuration = (
+              same_model_code
+              and all(
+                  group[column].nunique(dropna=False) == 1
+                  for column in configuration_columns
+                )
+            )
+
+            if not same_technical_configuration:
+                continue
+
+            configuration = tuple(
+                group.iloc[0][column]
+                for column in configuration_columns
+            )
+
+            result = create_comparison_result(
+                group,
+                configuration,
+                "verified_comparison",
+            )
+
+            if result is not None:
+                results.append(result)
+                verified_indices.update(group.index)
+
+    # Kesin karşılaştırmaya girmeyen ilanları kısmi olarak değerlendir.
+    partial_candidates = comparison.loc[
+        ~comparison.index.isin(verified_indices)
+    ].copy()
+
+    for configuration, group in partial_candidates.groupby(
+        configuration_columns,
+        sort=False,
+        dropna=False,
+    ):
+        result = create_comparison_result(
+            group,
+            configuration,
+            "partial_comparison",
+        )
+
+        if result is not None:
+            results.append(result)
 
     return pd.DataFrame(results)

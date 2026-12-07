@@ -479,3 +479,108 @@ def test_compare_seller_prices_requires_multiple_merchants():
     result = compare_seller_prices(products)
 
     assert result.empty
+
+
+def create_seller_comparison_row(
+    listing_id,
+    merchant_id,
+    model_code,
+    reference_configuration_key,
+    current_price,
+):
+    """Satıcı karşılaştırma testleri için örnek ürün kaydı oluşturur."""
+
+    return {
+        "brand": "LENOVO",
+        "product_family": "IDEAPAD_SLIM_3",
+        "processor_model": "AMD_RYZEN_5_7520U",
+        "ram_gb": 8,
+        "ssd_gb": 512,
+        "screen_size": 15.6,
+        "model_code": model_code,
+        "listing_id": listing_id,
+        "merchant_id": merchant_id,
+        "current_price": current_price,
+        "is_sold_out": False,
+        "processor_status": "verified_manufacturer",
+        "ram_status": "verified_manufacturer",
+        "ssd_status": "verified_manufacturer",
+        "screen_status": "verified_manufacturer",
+        "reference_configuration_key": reference_configuration_key,
+    }
+
+def test_compare_seller_prices_creates_verified_comparison():
+    products = pd.DataFrame([
+        create_seller_comparison_row(
+            listing_id="A1",
+            merchant_id=501,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="LENOVO_RYZEN5_8GB_512GB",
+            current_price=25000,
+        ),
+        create_seller_comparison_row(
+            listing_id="B1",
+            merchant_id=502,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="LENOVO_RYZEN5_8GB_512GB",
+            current_price=27000,
+        ),
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert len(result) == 1
+    assert result.iloc[0]["seller_count"] == 2
+    assert result.iloc[0]["lowest_price"] == 25000
+    assert result.iloc[0]["highest_price"] == 27000
+    assert result.iloc[0]["comparison_status"] == "verified_comparison"
+
+
+def test_compare_seller_prices_does_not_verify_different_reference_keys():
+    products = pd.DataFrame([
+        create_seller_comparison_row(
+            listing_id="A1",
+            merchant_id=501,
+            model_code="82XQ00JKTX",
+            reference_configuration_key="CONFIGURATION_A",
+            current_price=25000,
+        ),
+        create_seller_comparison_row(
+            listing_id="B1",
+            merchant_id=502,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="CONFIGURATION_B",
+            current_price=27000,
+        ),
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert not result.empty
+    assert "verified_comparison" not in result["comparison_status"].values
+    assert set(result["comparison_status"]) == {"partial_comparison"}
+
+
+def test_compare_seller_prices_rejects_different_model_codes_with_same_reference_key():
+    products = pd.DataFrame([
+        create_seller_comparison_row(
+            listing_id="A1",
+            merchant_id=501,
+            model_code="82XQ00JKTX",
+            reference_configuration_key="SAME_REFERENCE",
+            current_price=25000,
+        ),
+        create_seller_comparison_row(
+            listing_id="B1",
+            merchant_id=502,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="SAME_REFERENCE",
+            current_price=27000,
+        ),
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert not result.empty
+    assert "verified_comparison" not in result["comparison_status"].values
+    assert set(result["comparison_status"]) == {"partial_comparison"}

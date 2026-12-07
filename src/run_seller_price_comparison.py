@@ -11,11 +11,22 @@ def main():
     # Veri klasörünün yolunu belirle.
     data_folder = Path("data/processed")
 
-    # Ürün özelliklerini ve Trendyol ilan bilgilerini oku.
+    # Doğrulanmış ürün özelliklerini oku.
     specs = pd.read_csv(data_folder / "product_spec_review.csv")
+
+    # İlan, satıcı, fiyat ve stok bilgilerini oku.
     products = pd.read_csv(data_folder / "trendyol_products.csv")
 
-    # Ürün özelliklerini ilan, satıcı, fiyat ve stok bilgileriyle birleştir.
+    # Karşılaştırma fonksiyonunun beklediği sütun adlarını oluştur.
+    specs = specs.rename(
+        columns={
+            "ram_gb_status": "ram_status",
+            "ssd_gb_status": "ssd_status",
+            "screen_size_status": "screen_status",
+        }
+    )
+
+    # Ürün özelliklerini ilan bilgileriyle birleştir.
     comparison_data = specs.merge(
         products[
             [
@@ -31,30 +42,6 @@ def main():
         validate="one_to_one",
     )
 
-    # Her teknik özellik için doğrulama durumunu ekle.
-    verification_files = [
-        ("processor_verification.csv", "processor_status"),
-        ("ram_verification.csv", "ram_status"),
-        ("ssd_verification.csv", "ssd_status"),
-        ("screen_size_verification.csv", "screen_status"),
-    ]
-
-    for filename, status_column in verification_files:
-        verification = pd.read_csv(data_folder / filename)
-
-        verification = verification[
-            ["product_name", "model_code", "verification_status"]
-        ].rename(
-            columns={"verification_status": status_column}
-        )
-
-        comparison_data = comparison_data.merge(
-            verification,
-            on=["product_name", "model_code"],
-            how="left",
-            validate="one_to_one",
-        )
-
     # Satıcılar arasındaki fiyat karşılaştırmasını yap.
     result = compare_seller_prices(comparison_data)
 
@@ -62,7 +49,6 @@ def main():
     output_path = data_folder / "seller_price_comparison.csv"
 
     if not result.empty:
-        # Satıcı detaylarını CSV içinde JSON biçiminde sakla.
         result["seller_price_details"] = result[
             "seller_price_details"
         ].apply(
