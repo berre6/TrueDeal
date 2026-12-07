@@ -93,6 +93,55 @@ def test_save_price_snapshots(tmp_path, sample_products):
     assert list(loaded_df.columns) == SNAPSHOT_COLUMNS
 
 
+def test_save_price_snapshots_rejects_missing_observed_at(
+    sample_products,
+    tmp_path
+):
+    snapshots_df = create_price_snapshots(sample_products)
+
+    snapshots_df.loc[0, "observed_at"] = None
+
+    output_path = tmp_path / "price_snapshots.csv"
+
+    with pytest.raises(ValueError):
+        save_price_snapshots(
+            snapshots_df,
+            output_path
+        )
+
+    assert not output_path.exists()
+
+
+def test_save_price_snapshots_rejects_empty_observed_at(
+    sample_products,
+    tmp_path
+):
+    snapshots_df = create_price_snapshots(sample_products)
+    snapshots_df.loc[0, "observed_at"] = ""
+
+    output_path = tmp_path / "price_snapshots.csv"
+
+    with pytest.raises(ValueError):
+        save_price_snapshots(snapshots_df, output_path)
+
+    assert not output_path.exists()
+
+
+def test_save_price_snapshots_rejects_invalid_observed_at(
+    sample_products,
+    tmp_path
+):
+    snapshots_df = create_price_snapshots(sample_products)
+    snapshots_df.loc[0, "observed_at"] = "2026-99-99"
+
+    output_path = tmp_path / "price_snapshots.csv"
+
+    with pytest.raises(ValueError):
+        save_price_snapshots(snapshots_df, output_path)
+
+    assert not output_path.exists()
+
+
 def test_save_price_snapshots_removes_duplicates(
     tmp_path,
     sample_products
@@ -207,3 +256,32 @@ def test_save_price_snapshots_keeps_different_merchants(
 
     assert len(first_listing) == 2
     assert set(first_listing["merchant_id"]) == {501, 999}
+
+
+def test_save_price_snapshots_preserves_existing_file_when_old_timestamp_is_invalid(
+    sample_products,
+    tmp_path
+):
+    output_path = tmp_path / "price_snapshots.csv"
+
+    # Mevcut dosyaya hatalı bir eski kayıt yaz.
+    existing_snapshots = create_price_snapshots(sample_products)
+    existing_snapshots.loc[0, "observed_at"] = None
+
+    existing_snapshots.to_csv(
+        output_path,
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    # Dosyanın ilk halini sakla.
+    original_content = output_path.read_bytes()
+
+    # Yeni ve geçerli kayıtlarla kaydetmeyi dene.
+    new_snapshots = create_price_snapshots(sample_products)
+
+    with pytest.raises(ValueError):
+        save_price_snapshots(new_snapshots, output_path)
+
+    # Hata durumunda eski dosya değişmemiş olmalı.
+    assert output_path.read_bytes() == original_content

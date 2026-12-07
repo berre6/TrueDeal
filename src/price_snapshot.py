@@ -33,6 +33,34 @@ SNAPSHOT_KEY_COLUMNS = [
 ]
 
 
+def _validate_observed_at(observed_at):
+    """
+    Fiyat gözlemlerinin tarih bilgilerinin geçerliliğini kontrol eder.
+    """
+
+    missing_observed_at = (
+        observed_at.isna()
+        | observed_at.astype("string").str.strip().eq("")
+    )
+
+    if missing_observed_at.any():
+        raise ValueError(
+            "Fiyat gözlemlerinde observed_at değeri eksik olamaz."
+        )
+
+    parsed_dates = pd.to_datetime(
+        observed_at,
+        format="ISO8601",
+        errors="coerce",
+        utc=True
+    )
+
+    if parsed_dates.isna().any():
+        raise ValueError(
+            "Geçersiz observed_at tarih değeri bulundu."
+        )
+
+
 def create_price_snapshots(products_df):
     """
     Ürün tablosundan fiyat gözlemi kayıtlarını oluşturur.
@@ -57,31 +85,7 @@ def create_price_snapshots(products_df):
         columns=SNAPSHOT_COLUMNS
     ).copy()
 
-    # Gözlem zamanı eksik veya boş olamaz.
-    observed_at = snapshots_df["observed_at"]
-
-    missing_observed_at = (
-        observed_at.isna()
-        | observed_at.astype("string").str.strip().eq("")
-    )
-
-    if missing_observed_at.any():
-        raise ValueError(
-            "Fiyat gözlemlerinde observed_at değeri eksik olamaz."
-        )
-
-    # Gözlem zamanlarının geçerli tarih değerleri olduğunu doğrula.
-    parsed_dates = pd.to_datetime(
-        observed_at,
-        format="ISO8601",
-        errors="coerce",
-        utc=True
-    )
-
-    if parsed_dates.isna().any():
-        raise ValueError(
-            "Geçersiz observed_at tarih değeri bulundu."
-        )
+    _validate_observed_at(snapshots_df["observed_at"])
 
     return snapshots_df
 
@@ -126,6 +130,9 @@ def save_price_snapshots(
             "Snapshot sütunları beklenen yapıda değil."
         )
 
+    # Kaydedilecek yeni kayıtların gözlem zamanlarını doğrula.
+    _validate_observed_at(snapshots_df["observed_at"])
+
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -159,6 +166,9 @@ def save_price_snapshots(
             [existing_df, snapshots_df],
             ignore_index=True
         )
+
+        # Mevcut dosyadaki kayıtları da kontrol et.
+        _validate_observed_at(snapshots_df["observed_at"])
 
     snapshots_df = remove_duplicate_snapshots(snapshots_df)
 
