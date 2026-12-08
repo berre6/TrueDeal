@@ -274,6 +274,104 @@ def analyze_historical_prices(price_history):
     return pd.DataFrame(results)
 
 
+def _build_verification_evidence(
+    group,
+    status_columns,
+    verified_statuses,
+    comparison_status,
+):
+    """Karşılaştırma grubunun teknik doğrulama kanıtlarını oluşturur."""
+
+    field_names = {
+        "processor_status": "processor",
+        "ram_status": "ram",
+        "ssd_status": "ssd",
+        "screen_status": "screen",
+    }
+
+    verified_fields = []
+    unverified_fields = []
+    verification_summary = {}
+
+    for status_column in status_columns:
+        field_name = field_names[status_column]
+
+        statuses = (
+            group[status_column]
+            .fillna("missing_status")
+            .astype(str)
+        )
+
+        status_counts = (
+            statuses.value_counts()
+            .sort_index()
+            .to_dict()
+        )
+
+        verification_summary[field_name] = {
+            "status_counts": {
+                status: int(count)
+                for status, count in status_counts.items()
+            },
+            "all_listings_verified": bool(
+                statuses.isin(verified_statuses).all()
+            ),
+        }
+
+        if statuses.isin(verified_statuses).all():
+            verified_fields.append(field_name)
+        else:
+            unverified_fields.append(field_name)
+
+    if comparison_status == "verified_comparison":
+        reliability = "high"
+        reason = (
+            "Tüm teknik özellikler doğrulanmış, ilanlar aynı model "
+            "koduna ve referans konfigürasyonuna sahip."
+        )
+
+    elif verified_fields:
+        reliability = "limited"
+
+        if unverified_fields:
+            reason = (
+                "Karşılaştırma grubunda en az bir ilanda doğrulanmamış teknik özellikler bulunuyor: "
+                "teknik özellikler bulunuyor: "
+                + ", ".join(unverified_fields)
+                + ". Bu nedenle kesin model eşleşmesi kabul edilmedi."
+            )
+        else:
+            reason = (
+                "Teknik özellikler doğrulanmış olsa da aynı model kodu "
+                "ve referans konfigürasyonu kesin olarak doğrulanamadı."
+            )
+
+    else:
+        reliability = "insufficient"
+        reason = (
+            "Karşılaştırma grubunda tüm ilanlar için doğrulanmış "
+            "teknik özellik bulunmuyor. Fiyat farkı yalnızca "
+            "mevcut ilan bilgileri üzerinden değerlendirilmelidir."
+        )
+
+    return {
+        "verified_fields": json.dumps(
+            verified_fields,
+            ensure_ascii=False,
+        ),
+        "unverified_fields": json.dumps(
+            unverified_fields,
+            ensure_ascii=False,
+        ),
+        "verification_summary": json.dumps(
+            verification_summary,
+            ensure_ascii=False,
+        ),
+        "comparison_reliability": reliability,
+        "comparison_reason": reason,
+    }
+
+
 def compare_seller_prices(products):
     """Aynı konfigürasyona ait ilanları satıcılar arasında karşılaştırır."""
 
@@ -363,7 +461,7 @@ def compare_seller_prices(products):
     verified_indices = set()
 
     def create_comparison_result(group, configuration, status):
-        """Bir ürün grubunun satıcı fiyat karşılaştırmasını oluşturur."""
+        """Bir ürün grubunun fiyat ve doğrulama karşılaştırmasını oluşturur."""
 
         seller_prices = (
             group.groupby("merchant_id")
@@ -393,6 +491,13 @@ def compare_seller_prices(products):
             .tolist()
         )
 
+        evidence = _build_verification_evidence(
+            group=group,
+            status_columns=status_columns,
+            verified_statuses=verified_statuses,
+            comparison_status=status,
+        )
+
         return {
             "brand": configuration[0],
             "product_family": configuration[1],
@@ -409,6 +514,7 @@ def compare_seller_prices(products):
             "price_difference_percent": price_difference_percent,
             "seller_price_details": seller_prices.to_dict("records"),
             "comparison_status": status,
+            **evidence,
         }
 
     # Kesin karşılaştırmaya uygun ilanları belirle.
@@ -431,15 +537,15 @@ def compare_seller_prices(products):
         ):
             # Referans anahtarı aynı olsa bile teknik özellikleri kontrol et.
             same_model_code = (
-              group["model_code"].notna().all()
-              and group["model_code"].nunique(dropna=False) == 1
-     )
+                group["model_code"].notna().all()
+                and group["model_code"].nunique(dropna=False) == 1
+            )
 
             same_technical_configuration = (
-              same_model_code
-              and all(
-                  group[column].nunique(dropna=False) == 1
-                  for column in configuration_columns
+                same_model_code
+                and all(
+                    group[column].nunique(dropna=False) == 1
+                    for column in configuration_columns
                 )
             )
 

@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import pytest
+import json
 
 from src.price_analysis import (
     filter_valid_prices,
@@ -584,3 +585,123 @@ def test_compare_seller_prices_rejects_different_model_codes_with_same_reference
     assert not result.empty
     assert "verified_comparison" not in result["comparison_status"].values
     assert set(result["comparison_status"]) == {"partial_comparison"}
+
+
+
+def test_compare_seller_prices_includes_verification_evidence():
+    first = create_seller_comparison_row(
+        listing_id="A1",
+        merchant_id=501,
+        model_code="82XQ00RWTX",
+        reference_configuration_key=None,
+        current_price=25000,
+    )
+
+    second = create_seller_comparison_row(
+        listing_id="B1",
+        merchant_id=502,
+        model_code="82XQ00RWTX",
+        reference_configuration_key=None,
+        current_price=27000,
+    )
+
+    first["processor_status"] = "unverified"
+    second["processor_status"] = "unverified"
+
+    result = compare_seller_prices(pd.DataFrame([first, second]))
+
+    assert len(result) == 1
+
+    row = result.iloc[0]
+
+    assert row["comparison_status"] == "partial_comparison"
+    assert row["comparison_reliability"] == "limited"
+
+    assert json.loads(row["verified_fields"]) == [
+        "ram",
+        "ssd",
+        "screen",
+    ]
+
+    assert json.loads(row["unverified_fields"]) == ["processor"]
+
+    summary = json.loads(row["verification_summary"])
+
+    assert summary["processor"]["status_counts"] == {
+        "unverified": 2
+    }
+
+    assert summary["ram"]["all_listings_verified"] is True
+    assert "processor" in row["comparison_reason"]
+
+
+def test_compare_seller_prices_marks_unverified_group_as_insufficient():
+    first = create_seller_comparison_row(
+        listing_id="A1",
+        merchant_id=501,
+        model_code="82XQ00RWTX",
+        reference_configuration_key=None,
+        current_price=25000,
+    )
+
+    second = create_seller_comparison_row(
+        listing_id="B1",
+        merchant_id=502,
+        model_code="82XQ00RWTX",
+        reference_configuration_key=None,
+        current_price=27000,
+    )
+
+    for product in [first, second]:
+        product["processor_status"] = "unverified"
+        product["ram_status"] = "unverified"
+        product["ssd_status"] = "unverified"
+        product["screen_status"] = "unverified"
+
+    result = compare_seller_prices(pd.DataFrame([first, second]))
+
+    assert len(result) == 1
+    assert result.iloc[0]["comparison_reliability"] == "insufficient"
+
+    assert json.loads(result.iloc[0]["verified_fields"]) == []
+
+    assert json.loads(result.iloc[0]["unverified_fields"]) == [
+        "processor",
+        "ram",
+        "ssd",
+        "screen",
+    ]
+
+
+def test_compare_seller_prices_marks_verified_comparison_as_high():
+    products = pd.DataFrame([
+        create_seller_comparison_row(
+            listing_id="A1",
+            merchant_id=501,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="LENOVO_RYZEN5_8GB_512GB",
+            current_price=25000,
+        ),
+        create_seller_comparison_row(
+            listing_id="B1",
+            merchant_id=502,
+            model_code="82XQ00RWTX",
+            reference_configuration_key="LENOVO_RYZEN5_8GB_512GB",
+            current_price=27000,
+        ),
+    ])
+
+    result = compare_seller_prices(products)
+
+    assert len(result) == 1
+    assert result.iloc[0]["comparison_status"] == "verified_comparison"
+    assert result.iloc[0]["comparison_reliability"] == "high"
+
+    assert json.loads(result.iloc[0]["verified_fields"]) == [
+        "processor",
+        "ram",
+        "ssd",
+        "screen",
+    ]
+
+    assert json.loads(result.iloc[0]["unverified_fields"]) == []
