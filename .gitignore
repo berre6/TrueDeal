@@ -22,3 +22,6 @@ htmlcov/
 # İşletim sistemi dosyaları
 .DS_Store
 Thumbs.db
+
+# Yerel veri yedekleri
+data/processed/trendyol_products_backup.csv
