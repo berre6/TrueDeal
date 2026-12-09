@@ -34,9 +34,7 @@ SNAPSHOT_KEY_COLUMNS = [
 
 
 def _validate_observed_at(observed_at):
-    """
-    Fiyat gözlemlerinin tarih bilgilerinin geçerliliğini kontrol eder.
-    """
+    """Fiyat gözlemlerinin tarih bilgilerinin geçerliliğini kontrol eder."""
 
     missing_observed_at = (
         observed_at.isna()
@@ -52,7 +50,7 @@ def _validate_observed_at(observed_at):
         observed_at,
         format="ISO8601",
         errors="coerce",
-        utc=True
+        utc=True,
     )
 
     if parsed_dates.isna().any():
@@ -62,10 +60,7 @@ def _validate_observed_at(observed_at):
 
 
 def create_price_snapshots(products_df):
-    """
-    Ürün tablosundan fiyat gözlemi kayıtlarını oluşturur.
-    Her satır bir ilanın belirli zamandaki fiyatını temsil eder.
-    """
+    """Ürün tablosundan fiyat gözlemi kayıtlarını oluşturur."""
 
     if not isinstance(products_df, pd.DataFrame):
         raise TypeError("Girdi bir Pandas DataFrame olmalıdır.")
@@ -90,23 +85,88 @@ def create_price_snapshots(products_df):
     return snapshots_df
 
 
-def remove_duplicate_snapshots(snapshots_df):
-    """
-    Aynı ilan ve gözlem zamanına ait mükerrer kayıtları ayıklar.
-    Son gelen geçerli kaydı korur.
-    Kimlik bilgileri eksik kayıtları silmez.
-    """
+def _prepare_snapshot_keys(snapshots_df):
+    """Karşılaştırma için kimlikleri ve zamanları standartlaştırır."""
 
-    valid_key_mask = snapshots_df[
+    comparison_df = snapshots_df.copy()
+
+    identity_columns = [
+        "source",
+        "listing_id",
+        "merchant_id",
+    ]
+
+    for column in identity_columns:
+        comparison_df[column] = (
+            comparison_df[column].astype("string")
+        )
+
+    comparison_df["observed_at"] = pd.to_datetime(
+        comparison_df["observed_at"],
+        format="ISO8601",
+        errors="coerce",
+        utc=True,
+    )
+
+    return comparison_df
+
+
+def _validate_snapshot_conflicts(snapshots_df):
+    """Aynı gözlem anahtarındaki çelişkili fiyatları reddeder."""
+
+    comparison_df = _prepare_snapshot_keys(snapshots_df)
+
+    valid_identity_mask = comparison_df[
         SNAPSHOT_KEY_COLUMNS
     ].notna().all(axis=1)
 
-    valid_records = snapshots_df.loc[valid_key_mask]
+    valid_records = comparison_df.loc[valid_identity_mask].copy()
+
+    valid_records["current_price"] = pd.to_numeric(
+        valid_records["current_price"],
+        errors="coerce",
+    )
+
+    conflicting_prices = (
+        valid_records
+        .groupby(SNAPSHOT_KEY_COLUMNS)["current_price"]
+        .nunique(dropna=False)
+    )
+
+    if (conflicting_prices > 1).any():
+        raise ValueError(
+            "Aynı gözlem anahtarında farklı fiyatlar bulundu."
+        )
+
+
+def remove_duplicate_snapshots(snapshots_df):
+    """
+    Aynı ilan, satıcı ve gözlem zamanına ait tekrarları ayıklar.
+    Çelişkili fiyatları silmek yerine hata üretir.
+    Kimlik bilgileri eksik kayıtları korur.
+    """
+
+    _validate_snapshot_conflicts(snapshots_df)
+
+    comparison_df = _prepare_snapshot_keys(snapshots_df)
+
+    comparison_key_columns = [
+        "source",
+        "listing_id",
+        "merchant_id",
+        "observed_at",
+    ]
+
+    valid_key_mask = comparison_df[
+        comparison_key_columns
+    ].notna().all(axis=1)
+
+    valid_records = comparison_df.loc[valid_key_mask]
 
     duplicate_indices = valid_records.index[
         valid_records.duplicated(
-            subset=SNAPSHOT_KEY_COLUMNS,
-            keep="last"
+            subset=comparison_key_columns,
+            keep="last",
         )
     ]
 
@@ -115,12 +175,9 @@ def remove_duplicate_snapshots(snapshots_df):
 
 def save_price_snapshots(
     snapshots_df,
-    output_path=SNAPSHOT_CSV_PATH
+    output_path=SNAPSHOT_CSV_PATH,
 ):
-    """
-    Yeni fiyat gözlemlerini mevcut CSV dosyasına ekler.
-    Mükerrer gözlemlerde son gelen kaydı korur.
-    """
+    """Yeni fiyat gözlemlerini mevcut CSV dosyasına ekler."""
 
     if not isinstance(snapshots_df, pd.DataFrame):
         raise TypeError("Girdi bir Pandas DataFrame olmalıdır.")
@@ -130,14 +187,20 @@ def save_price_snapshots(
             "Snapshot sütunları beklenen yapıda değil."
         )
 
-    # Kaydedilecek yeni kayıtların gözlem zamanlarını doğrula.
     _validate_observed_at(snapshots_df["observed_at"])
 
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     if output_path.exists():
-        existing_df = pd.read_csv(output_path)
+        existing_df = pd.read_csv(
+            output_path,
+            dtype={
+                "source": "string",
+                "listing_id": "string",
+                "merchant_id": "string",
+            },
+        )
 
         if set(existing_df.columns) != set(SNAPSHOT_COLUMNS):
             missing_columns = [
@@ -162,20 +225,21 @@ def save_price_snapshots(
             columns=SNAPSHOT_COLUMNS
         )
 
+        _validate_observed_at(existing_df["observed_at"])
+
         snapshots_df = pd.concat(
             [existing_df, snapshots_df],
-            ignore_index=True
+            ignore_index=True,
         )
 
-        # Mevcut dosyadaki kayıtları da kontrol et.
-        _validate_observed_at(snapshots_df["observed_at"])
-
+    # Çelişkili kayıt kontrolü ve tekilleştirme,
+    # dosyaya yazma işleminden önce gerçekleştirilir.
     snapshots_df = remove_duplicate_snapshots(snapshots_df)
 
     snapshots_df.to_csv(
         output_path,
         index=False,
-        encoding="utf-8-sig"
+        encoding="utf-8-sig",
     )
 
     return snapshots_df

@@ -619,3 +619,110 @@ def test_missing_identity_records_have_no_observation_interval():
     result = calculate_price_history(snapshots)
 
     assert result["days_since_previous_observation"].isna().all()
+
+
+
+def test_days_since_previous_valid_price():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-02T10:00:00Z",
+            "current_price": "geçersiz",
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-04T10:00:00Z",
+            "current_price": 34000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert pd.isna(
+        result["days_since_previous_valid_price"].iloc[0]
+    )
+
+    assert pd.isna(
+        result["days_since_previous_valid_price"].iloc[1]
+    )
+
+    assert result["days_since_previous_valid_price"].iloc[2] == 3
+
+
+def test_consecutive_invalid_prices_preserve_previous_valid_date():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": 35000,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-02T10:00:00Z",
+            "current_price": None,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-03T10:00:00Z",
+            "current_price": "geçersiz",
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-04T10:00:00Z",
+            "current_price": 34000,
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert pd.isna(
+        result["days_since_previous_valid_price"].iloc[1]
+    )
+
+    assert pd.isna(
+        result["days_since_previous_valid_price"].iloc[2]
+    )
+
+    assert result["days_since_previous_valid_price"].iloc[3] == 3
+
+
+def test_no_valid_prices_have_no_previous_valid_price_interval():
+    snapshots = pd.DataFrame([
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-01T10:00:00Z",
+            "current_price": None,
+        },
+        {
+            "source": "trendyol",
+            "listing_id": "A123",
+            "merchant_id": 501,
+            "observed_at": "2026-12-02T10:00:00Z",
+            "current_price": "geçersiz",
+        },
+    ])
+
+    result = calculate_price_history(snapshots)
+
+    assert result["days_since_previous_valid_price"].isna().all()

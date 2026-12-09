@@ -85,16 +85,16 @@ def calculate_price_history(snapshots):
         grouping_columns + ["observed_at"]
     ).copy()
 
-    # Her ilan ve satıcı için son geçerli fiyatı takip et.
-    history["_last_valid_price"] = (
-        history.groupby(grouping_columns)["current_price"]
-        .ffill()
-    )
-
     grouped_prices = history.groupby(grouping_columns)
 
+    # Her ilan ve satıcı için son geçerli fiyatı takip et.
+    history["_last_valid_price"] = (
+        grouped_prices["current_price"].ffill()
+    )
+
     history["previous_price"] = (
-        grouped_prices["_last_valid_price"].shift(1)
+        history.groupby(grouping_columns)["_last_valid_price"]
+        .shift(1)
     )
 
     history["price_difference"] = (
@@ -109,13 +109,57 @@ def calculate_price_history(snapshots):
     )
 
     # Ardışık gözlem tarihleri arasındaki süreyi gün cinsinden hesapla.
-    time_difference = grouped_prices["observed_at"].diff()
+    time_difference = (
+        history.groupby(grouping_columns)["observed_at"].diff()
+    )
 
     history["days_since_previous_observation"] = (
         time_difference.dt.total_seconds() / 86400
     )
 
-    # Yardımcı hesaplama sütununu sonuçtan çıkar.
-    history = history.drop(columns=["_last_valid_price"])
+    # Yalnızca geçerli fiyatların gözlem tarihlerini koru.
+    history["_valid_price_observed_at"] = (
+        history["observed_at"].where(
+            history["current_price"].notna()
+        )
+    )
+
+    # Son geçerli fiyatın gözlem tarihini takip et.
+    history["_last_valid_price_date"] = (
+        history.groupby(grouping_columns)["_valid_price_observed_at"]
+        .ffill()
+    )
+
+    # Önceki geçerli fiyatın gözlem tarihini al.
+    history["_previous_valid_price_date"] = (
+        history.groupby(grouping_columns)["_last_valid_price_date"]
+        .shift(1)
+    )
+
+    # Geçerli fiyatlar arasındaki süreyi gün cinsinden hesapla.
+    valid_price_time_difference = (
+        history["observed_at"]
+        - history["_previous_valid_price_date"]
+    )
+
+    history["days_since_previous_valid_price"] = (
+        valid_price_time_difference.dt.total_seconds() / 86400
+    )
+
+    # Geçersiz fiyatlı satırlarda bu süreyi boş bırak.
+    history.loc[
+        history["current_price"].isna(),
+        "days_since_previous_valid_price"
+    ] = float("nan")
+
+    # Yardımcı hesaplama sütunlarını sonuçtan çıkar.
+    history = history.drop(
+        columns=[
+            "_last_valid_price",
+            "_valid_price_observed_at",
+            "_last_valid_price_date",
+            "_previous_valid_price_date",
+        ]
+    )
 
     return history

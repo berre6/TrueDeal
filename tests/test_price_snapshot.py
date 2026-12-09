@@ -155,7 +155,8 @@ def test_save_price_snapshots_removes_duplicates(
     assert len(saved_df) == 2
 
 
-def test_save_price_snapshots_keeps_last_record(
+
+def test_save_price_snapshots_rejects_conflicting_prices(
     tmp_path,
     sample_products
 ):
@@ -164,20 +165,21 @@ def test_save_price_snapshots_keeps_last_record(
 
     save_price_snapshots(snapshots, output_path)
 
-    updated_snapshots = snapshots.copy()
-    updated_snapshots.loc[0, "current_price"] = 24900
+    original_content = output_path.read_bytes()
 
-    saved_df = save_price_snapshots(
-        updated_snapshots,
-        output_path
-    )
+    conflicting_snapshots = snapshots.iloc[[0]].copy()
+    conflicting_snapshots.loc[
+        conflicting_snapshots.index[0],
+        "current_price"
+    ] = 24900
 
-    first_listing = saved_df.loc[
-        saved_df["listing_id"] == "ilan-1"
-    ]
+    with pytest.raises(ValueError, match="farklı fiyatlar"):
+        save_price_snapshots(
+            conflicting_snapshots,
+            output_path
+        )
 
-    assert len(first_listing) == 1
-    assert first_listing.iloc[0]["current_price"] == 24900
+    assert output_path.read_bytes() == original_content
 
 
 def test_save_price_snapshots_rejects_invalid_existing_schema(
@@ -285,3 +287,37 @@ def test_save_price_snapshots_preserves_existing_file_when_old_timestamp_is_inva
 
     # Hata durumunda eski dosya değişmemiş olmalı.
     assert output_path.read_bytes() == original_content
+
+
+
+def test_save_price_snapshots_normalizes_equivalent_timezones(
+    tmp_path,
+    sample_products
+):
+    snapshots = create_price_snapshots(sample_products)
+
+    first_snapshot = snapshots.iloc[[0]].copy()
+    first_snapshot.loc[
+        first_snapshot.index[0],
+        "observed_at"
+    ] = "2026-12-01T10:00:00Z"
+
+    second_snapshot = first_snapshot.copy()
+    second_snapshot.loc[
+        second_snapshot.index[0],
+        "observed_at"
+    ] = "2026-12-01T13:00:00+03:00"
+
+    snapshots = pd.concat(
+        [first_snapshot, second_snapshot],
+        ignore_index=True
+    )
+
+    output_path = tmp_path / "price_snapshots.csv"
+
+    saved_df = save_price_snapshots(
+        snapshots,
+        output_path
+    )
+
+    assert len(saved_df) == 1
